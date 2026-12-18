@@ -4,29 +4,31 @@ Generated from [`jira/backlog.json`](jira/backlog.json) by `jira/jira_backlog.py
 
 | Epic | Milestone | Stories | Points |
 |------|-----------|---------|--------|
-| [E0 Foundations](#e0-foundations) | M1 | 6 | 17 |
-| [E1 Tarot Domain & Reading Engine](#e1-tarot-domain--reading-engine) | M1 | 8 | 29 |
-| [E2 Brain: Anthropic API Client](#e2-brain-anthropic-api-client) | M1 | 6 | 16 |
-| [E3 Director: Tools, Stage Direction Markup & Loop](#e3-director-tools-stage-direction-markup--loop) | M1 | 10 | 35 |
-| [E4 Performance Timeline & Stage Playground](#e4-performance-timeline--stage-playground) | M2 | 6 | 20 |
-| [E5 Card Table & Effects](#e5-card-table--effects) | M3 | 11 | 52 |
-| [E6 Reader Avatar (Rive)](#e6-reader-avatar-rive) | M3 | 5 | 15 |
-| [E7 Voice & Audio](#e7-voice--audio) | M2 | 10 | 32 |
-| [E8 Personas, Prompt Craft & Evals](#e8-personas-prompt-craft--evals) | M3 | 10 | 35 |
-| [E9 Reading Experience UX](#e9-reading-experience-ux) | M3 | 11 | 38 |
-| [E10 Variants, Analytics & Cost Telemetry](#e10-variants-analytics--cost-telemetry) | M4 | 7 | 21 |
-| [E11 Monetization](#e11-monetization) | M4 | 6 | 21 |
-| [E12 Safety, Hardening & POC Readout](#e12-safety-hardening--poc-readout) | M5 | 8 | 25 |
-| [C1 Art: Direction, Tarot Deck & Characters](#c1-art-direction-tarot-deck--characters) | M3 | 15 | 98 |
-| [C2 Sound & Voice Production](#c2-sound--voice-production) | M3 | 5 | 17 |
+| [E0 Foundations](#e0-foundations) · `AIT-1` | M1 | 6 | 17 |
+| [E1 Tarot Domain & Reading Engine](#e1-tarot-domain--reading-engine) · `AIT-2` | M1 | 8 | 29 |
+| [E2 Brain: Anthropic API Client](#e2-brain-anthropic-api-client) · `AIT-3` | M1 | 6 | 16 |
+| [E3 Director: Tools, Stage Direction Markup & Loop](#e3-director-tools-stage-direction-markup--loop) · `AIT-4` | M1 | 10 | 35 |
+| [E4 Performance Timeline & Stage Playground](#e4-performance-timeline--stage-playground) · `AIT-5` | M2 | 6 | 20 |
+| [E5 Card Table & Effects](#e5-card-table--effects) · `AIT-6` | M3 | 11 | 52 |
+| [E6 Reader Avatar (Rive)](#e6-reader-avatar-rive) · `AIT-7` | M3 | 5 | 15 |
+| [E7 Voice & Audio](#e7-voice--audio) · `AIT-8` | M2 | 10 | 32 |
+| [E8 Personas, Prompt Craft & Evals](#e8-personas-prompt-craft--evals) · `AIT-9` | M3 | 10 | 35 |
+| [E9 Reading Experience UX](#e9-reading-experience-ux) · `AIT-10` | M3 | 11 | 38 |
+| [E10 Variants, Analytics & Cost Telemetry](#e10-variants-analytics--cost-telemetry) · `AIT-11` | M4 | 7 | 21 |
+| [E11 Monetization](#e11-monetization) · `AIT-12` | M4 | 6 | 21 |
+| [E12 Safety, Hardening & POC Readout](#e12-safety-hardening--poc-readout) · `AIT-13` | M5 | 8 | 25 |
+| [C1 Art: Direction, Tarot Deck & Characters](#c1-art-direction-tarot-deck--characters) · `AIT-14` | M3 | 15 | 98 |
+| [C2 Sound & Voice Production](#c2-sound--voice-production) · `AIT-15` | M3 | 5 | 17 |
 | **Total** | | **124** | **471** |
 
 ## E0 Foundations
 
+Jira: `AIT-1`
+
 **Goal:** A project skeleton, CI and secrets setup that every other epic builds on.  
 **Milestone:** M1 · **Docs:** [02-architecture-overview.md](02-architecture-overview.md)
 
-### E0-01 · Create the Xcode project and local Swift package structure (5 pts)
+### E0-01 · Create the Xcode project and local Swift package structure (5 pts) · `AIT-16`
 
 _As an engineer, I want the app split into focused Swift packages so that each area can be built and tested in isolation._
 
@@ -39,7 +41,7 @@ Acceptance criteria:
 
 Labels: `ios`, `infra`
 
-### E0-02 · Set up CI: build, unit tests and lint on every pull request (3 pts)
+### E0-02 · Set up CI: build, unit tests and lint on every pull request (3 pts) · `AIT-17`
 
 _As an engineer, I want every pull request built and tested automatically so that main always stays green._
 
@@ -51,7 +53,7 @@ Acceptance criteria:
 
 Labels: `infra`
 
-### E0-03 · Manage API keys through a git-ignored Secrets.xcconfig (2 pts)
+### E0-03 · Manage API keys through a git-ignored Secrets.xcconfig (2 pts) · `AIT-18`
 
 _As an engineer, I want API keys injected at build time so that no secret is ever committed._
 
@@ -64,7 +66,7 @@ Acceptance criteria:
 
 Labels: `infra`, `security`
 
-### E0-04 · Ship builds from main to internal TestFlight (3 pts)
+### E0-04 · Ship builds from main to internal TestFlight (3 pts) · `AIT-19`
 
 _As the product owner, I want every main build on internal TestFlight so that I can try the latest POC on my phone._
 
@@ -76,7 +78,7 @@ Acceptance criteria:
 
 Labels: `infra`
 
-### E0-05 · CoreKit: logging, SwiftData container and feature flags (3 pts)
+### E0-05 · CoreKit: logging, SwiftData container and feature flags (3 pts) · `AIT-20`
 
 _As an engineer, I want shared logging, persistence and flag plumbing so that features don't each reinvent them._
 
@@ -88,7 +90,7 @@ Acceptance criteria:
 
 Labels: `ios`
 
-### E0-06 · Create POC vendor accounts with spend limits (Anthropic, ElevenLabs) (1 pts)
+### E0-06 · Create POC vendor accounts with spend limits (Anthropic, ElevenLabs) (1 pts) · `AIT-21`
 
 _As the product owner, I want separate POC accounts with spending caps so that a leaked key can't run up a large bill._
 
@@ -102,10 +104,12 @@ Labels: `product`, `security`
 
 ## E1 Tarot Domain & Reading Engine
 
+Jira: `AIT-2`
+
 **Goal:** A correct, data-driven tarot core: decks, meanings, three spreads, fair randomness, rule enforcement and significance.  
 **Milestone:** M1 · **Docs:** [03-tarot-domain-and-reading-engine.md](03-tarot-domain-and-reading-engine.md)
 
-### E1-01 · Pack schemas, loader and validation (5 pts)
+### E1-01 · Pack schemas, loader and validation (5 pts) · `AIT-22`
 
 _As a content author, I want packs validated when they load so that a broken pack never reaches users._
 
@@ -118,7 +122,7 @@ Acceptance criteria:
 
 Labels: `ios`, `domain`
 
-### E1-02 · Author the 78-card deck data pack (2 pts)
+### E1-02 · Author the 78-card deck data pack (2 pts) · `AIT-23`
 
 _As the reading engine, I need structured data for every card so that draws, significance and meanings can refer to it._
 
@@ -130,7 +134,7 @@ Acceptance criteria:
 
 Labels: `content`, `domain`
 
-### E1-03 · Author the RWS classic interpretation pack (all 78 cards, upright and reversed) (5 pts)
+### E1-03 · Author the RWS classic interpretation pack (all 78 cards, upright and reversed) (5 pts) · `AIT-24`
 
 _As the reader, I need a reliable meaning for each card so that interpretations are accurate and consistent._
 
@@ -143,7 +147,7 @@ Acceptance criteria:
 
 Labels: `content`, `domain`
 
-### E1-04 · Author the three POC reading types: Single Card Clarity, Three-Card PPF, Celtic Cross (3 pts)
+### E1-04 · Author the three POC reading types: Single Card Clarity, Three-Card PPF, Celtic Cross (3 pts) · `AIT-25`
 
 _As a querent, I want readings that fit my question so that a quick question and a big life question each get the right spread._
 
@@ -156,7 +160,7 @@ Acceptance criteria:
 
 Labels: `content`, `domain`
 
-### E1-05 · Shuffle, cut and fan-pick with a CSPRNG, plus a seeded test mode (3 pts)
+### E1-05 · Shuffle, cut and fan-pick with a CSPRNG, plus a seeded test mode (3 pts) · `AIT-26`
 
 _As a querent, I want my shuffle and cut to really decide my cards so that the reading feels authentic._
 
@@ -169,7 +173,7 @@ Acceptance criteria:
 
 Labels: `ios`, `domain`
 
-### E1-06 · RuleValidator for spread choice, positions, order, duplicates, clarifiers and phase (3 pts)
+### E1-06 · RuleValidator for spread choice, positions, order, duplicates, clarifiers and phase (3 pts) · `AIT-27`
 
 _As the director, I want every LLM flow tool call checked against the rules so that the reading can never reach an invalid state._
 
@@ -181,7 +185,7 @@ Acceptance criteria:
 
 Labels: `ios`, `domain`
 
-### E1-07 · Significance engine: card tiers and spread patterns (3 pts)
+### E1-07 · Significance engine: card tiers and spread patterns (3 pts) · `AIT-28`
 
 _As the stage, I want each card's importance computed on the device so that key cards always get a special reveal._
 
@@ -193,7 +197,7 @@ Acceptance criteria:
 
 Labels: `ios`, `domain`
 
-### E1-08 · Reading session state machine with credit reserve, commit and release hooks (5 pts)
+### E1-08 · Reading session state machine with credit reserve, commit and release hooks (5 pts) · `AIT-29`
 
 _As the app, I need a single source of truth for where a reading is so that UI, director and billing stay in sync._
 
@@ -208,10 +212,12 @@ Labels: `ios`, `domain`
 
 ## E2 Brain: Anthropic API Client
 
+Jira: `AIT-3`
+
 **Goal:** A robust streaming Messages API client in Swift that is ready to point at a proxy later.  
 **Milestone:** M1 · **Docs:** [04-ai-reader-director-protocol.md](04-ai-reader-director-protocol.md)
 
-### E2-01 · Streaming Messages API client over SSE (5 pts)
+### E2-01 · Streaming Messages API client over SSE (5 pts) · `AIT-30`
 
 _As the director, I want streamed responses so that the reader can start speaking before Claude finishes writing._
 
@@ -224,7 +230,7 @@ Acceptance criteria:
 
 Labels: `ios`, `ai`
 
-### E2-02 · Handle tool-use blocks, input_json_delta and thinking blocks (3 pts)
+### E2-02 · Handle tool-use blocks, input_json_delta and thinking blocks (3 pts) · `AIT-31`
 
 _As the director, I need tool calls decoded as they stream so that perform scripts reach the voice immediately._
 
@@ -237,7 +243,7 @@ Acceptance criteria:
 
 Labels: `ios`, `ai`
 
-### E2-03 · Prompt caching and token usage capture (2 pts)
+### E2-03 · Prompt caching and token usage capture (2 pts) · `AIT-32`
 
 _As the product owner, I want caching on and usage recorded so that readings are cheap and the cost of each one is measurable._
 
@@ -249,7 +255,7 @@ Acceptance criteria:
 
 Labels: `ios`, `ai`, `cost`
 
-### E2-04 · Error handling: retries, refusals with fallbacks, max_tokens continuation (3 pts)
+### E2-04 · Error handling: retries, refusals with fallbacks, max_tokens continuation (3 pts) · `AIT-33`
 
 _As a querent, I want the reading to survive hiccups so that a network blip or refusal doesn't ruin it._
 
@@ -262,7 +268,7 @@ Acceptance criteria:
 
 Labels: `ios`, `ai`
 
-### E2-05 · Make the base URL and auth header configurable for a future proxy (1 pts)
+### E2-05 · Make the base URL and auth header configurable for a future proxy (1 pts) · `AIT-34`
 
 _As an engineer, I want the transport configurable so that moving to a key proxy is a configuration change._
 
@@ -273,7 +279,7 @@ Acceptance criteria:
 
 Labels: `ios`, `security`
 
-### E2-06 · Recorded-fixture tests for the client (2 pts)
+### E2-06 · Recorded-fixture tests for the client (2 pts) · `AIT-35`
 
 _As an engineer, I want deterministic client tests so that CI never calls the real API._
 
@@ -286,10 +292,12 @@ Labels: `ios`, `qa`
 
 ## E3 Director: Tools, Stage Direction Markup & Loop
 
+Jira: `AIT-4`
+
 **Goal:** Claude can run a full reading: it chooses spreads, draws cards and performs through tools, while the client enforces the rules.  
 **Milestone:** M1 · **Docs:** [04-ai-reader-director-protocol.md](04-ai-reader-director-protocol.md)
 
-### E3-01 · Generate tool definitions from Swift types (3 pts)
+### E3-01 · Generate tool definitions from Swift types (3 pts) · `AIT-36`
 
 _As an engineer, I want tool schemas generated from code so that tool definitions and handlers can't drift apart._
 
@@ -302,7 +310,7 @@ Acceptance criteria:
 
 Labels: `ios`, `ai`
 
-### E3-02 · Incremental JSON string extractor for the streaming perform script (3 pts)
+### E3-02 · Incremental JSON string extractor for the streaming perform script (3 pts) · `AIT-37`
 
 _As the timeline, I want perform.script text as it streams so that the voice starts on the first sentence._
 
@@ -314,7 +322,7 @@ Acceptance criteria:
 
 Labels: `ios`, `ai`
 
-### E3-03 · Stage Direction Markup tokenizer and validator (5 pts)
+### E3-03 · Stage Direction Markup tokenizer and validator (5 pts) · `AIT-38`
 
 _As the stage, I want stage directions parsed and checked so that only real, valid cues ever run._
 
@@ -327,7 +335,7 @@ Acceptance criteria:
 
 Labels: `ios`, `ai`
 
-### E3-04 · Stage Direction Registry and generated prompt reference (3 pts)
+### E3-04 · Stage Direction Registry and generated prompt reference (3 pts) · `AIT-39`
 
 _As the prompt author, I want the cue list in the prompt generated from the registry so that the LLM only learns cues that exist._
 
@@ -339,7 +347,7 @@ Acceptance criteria:
 
 Labels: `ios`, `ai`
 
-### E3-05 · Flow tool router and tool results (5 pts)
+### E3-05 · Flow tool router and tool results (5 pts) · `AIT-40`
 
 _As the director, I want each flow tool executed against the reading engine so that Claude gets truthful results._
 
@@ -352,7 +360,7 @@ Acceptance criteria:
 
 Labels: `ios`, `ai`
 
-### E3-06 · Loop policy: phase messages, nudges and auto-complete mode (3 pts)
+### E3-06 · Loop policy: phase messages, nudges and auto-complete mode (3 pts) · `AIT-41`
 
 _As a querent, I want the reading to always finish so that a confused model never leaves me stranded._
 
@@ -365,7 +373,7 @@ Acceptance criteria:
 
 Labels: `ios`, `ai`
 
-### E3-07 · Prompt Composer and Core Reader Contract v1 (5 pts)
+### E3-07 · Prompt Composer and Core Reader Contract v1 (5 pts) · `AIT-42`
 
 _As the product owner, I want a layered system prompt so that personas and reading types can change without touching the safety rules._
 
@@ -378,7 +386,7 @@ Acceptance criteria:
 
 Labels: `ai`, `safety`
 
-### E3-08 · Reader memory digest in the session brief (3 pts)
+### E3-08 · Reader memory digest in the session brief (3 pts) · `AIT-43`
 
 _As a returning querent, I want the reader to remember my past readings so that it feels like a relationship, not a vending machine._
 
@@ -391,7 +399,7 @@ Acceptance criteria:
 
 Labels: `ios`, `ai`
 
-### E3-09 · Session Recorder (JSONL event log) (2 pts)
+### E3-09 · Session Recorder (JSONL event log) (2 pts) · `AIT-44`
 
 _As a designer or QA, I want every reading recorded so that I can replay it and reproduce bugs._
 
@@ -402,7 +410,7 @@ Acceptance criteria:
 
 Labels: `ios`, `qa`
 
-### E3-10 · Debug text parlour for the M1 demo (3 pts)
+### E3-10 · Debug text parlour for the M1 demo (3 pts) · `AIT-45`
 
 _As the team, we want a text-only debug screen so that we can demo and debug full readings before any art exists._
 
@@ -416,10 +424,12 @@ Labels: `ios`
 
 ## E4 Performance Timeline & Stage Playground
 
+Jira: `AIT-5`
+
 **Goal:** The conductor that syncs voice, captions and stage cues, plus the Playground tool designers iterate in.  
 **Milestone:** M2 · **Docs:** [05-stage-animation-and-effects.md](05-stage-animation-and-effects.md)
 
-### E4-01 · Beat, cue and Clock model (3 pts)
+### E4-01 · Beat, cue and Clock model (3 pts) · `AIT-46`
 
 _As an engineer, I want one model for beats and cues so that the voice and captions-only paths share all their logic._
 
@@ -431,7 +441,7 @@ Acceptance criteria:
 
 Labels: `ios`, `stage`
 
-### E4-02 · Cue scheduler with blocking cues, pauses and gap detection (5 pts)
+### E4-02 · Cue scheduler with blocking cues, pauses and gap detection (5 pts) · `AIT-47`
 
 _As a querent, I want every effect to land on the right word so that the reading feels choreographed._
 
@@ -444,7 +454,7 @@ Acceptance criteria:
 
 Labels: `ios`, `stage`
 
-### E4-03 · StageCommandSink protocol and placeholder stage (2 pts)
+### E4-03 · StageCommandSink protocol and placeholder stage (2 pts) · `AIT-48`
 
 _As an engineer, I want the stage driven through a protocol so that the director and timeline can be tested headless._
 
@@ -455,7 +465,7 @@ Acceptance criteria:
 
 Labels: `ios`, `stage`
 
-### E4-04 · Stage Playground: cue buttons and an SDM script player (5 pts)
+### E4-04 · Stage Playground: cue buttons and an SDM script player (5 pts) · `AIT-49`
 
 _As a designer, I want to trigger any effect and play any script so that I can polish visuals without paying for LLM calls._
 
@@ -468,7 +478,7 @@ Acceptance criteria:
 
 Labels: `ios`, `stage`, `tooling`
 
-### E4-05 · Replay recorded sessions with cached audio (3 pts)
+### E4-05 · Replay recorded sessions with cached audio (3 pts) · `AIT-50`
 
 _As a designer or QA, I want to replay a real reading at 0.5x, 1x or 2x so that I can review timing and reproduce bugs._
 
@@ -479,7 +489,7 @@ Acceptance criteria:
 
 Labels: `ios`, `tooling`
 
-### E4-06 · Performance overlay (2 pts)
+### E4-06 · Performance overlay (2 pts) · `AIT-51`
 
 _As an engineer, I want live frame time, cue queue and clock offset on screen so that performance problems show up early._
 
@@ -491,10 +501,12 @@ Labels: `ios`, `tooling`
 
 ## E5 Card Table & Effects
 
+Jira: `AIT-6`
+
 **Goal:** Stunning, polished card presentation: dealing, reveals, signature card moments and mood.  
 **Milestone:** M3 · **Docs:** [05-stage-animation-and-effects.md](05-stage-animation-and-effects.md)
 
-### E5-01 · Spread layout engine for all three spreads, including the Celtic Cross (5 pts)
+### E5-01 · Spread layout engine for all three spreads, including the Celtic Cross (5 pts) · `AIT-52`
 
 _As a querent, I want every spread laid out beautifully on my screen so that even the 10-card Celtic Cross reads clearly._
 
@@ -507,7 +519,7 @@ Acceptance criteria:
 
 Labels: `ios`, `stage`
 
-### E5-02 · Card view with deal, hover and flip motions (5 pts)
+### E5-02 · Card view with deal, hover and flip motions (5 pts) · `AIT-53`
 
 _As a querent, I want cards to arc out of the deck and flip with weight so that dealing feels physical._
 
@@ -520,7 +532,7 @@ Acceptance criteria:
 
 Labels: `ios`, `animation`
 
-### E5-03 · Focus, link and reversed-card motions (3 pts)
+### E5-03 · Focus, link and reversed-card motions (3 pts) · `AIT-54`
 
 _As the reader, I want to highlight and connect cards so that I can show how the cards relate._
 
@@ -532,7 +544,7 @@ Acceptance criteria:
 
 Labels: `ios`, `animation`
 
-### E5-04 · Six reveal styles: standard, dramatic, ominous, radiant, mystic, playful (8 pts)
+### E5-04 · Six reveal styles: standard, dramatic, ominous, radiant, mystic, playful (8 pts) · `AIT-55`
 
 _As the reader, I want a reveal vocabulary so that each card's entrance matches its meaning and my personality._
 
@@ -544,7 +556,7 @@ Acceptance criteria:
 
 Labels: `ios`, `animation`
 
-### E5-05 · Effects catalog v1: Metal shader effects (8 pts)
+### E5-05 · Effects catalog v1: Metal shader effects (8 pts) · `AIT-56`
 
 _As the reader, I want magical light and texture effects so that I can emphasize moments in the reading._
 
@@ -556,7 +568,7 @@ Acceptance criteria:
 
 Labels: `ios`, `animation`, `graphics`
 
-### E5-06 · Particle effects with SpriteKit (5 pts)
+### E5-06 · Particle effects with SpriteKit (5 pts) · `AIT-57`
 
 _As the reader, I want smoke, sparks and petals so that the table feels alive and reveals feel magical._
 
@@ -568,7 +580,7 @@ Acceptance criteria:
 
 Labels: `ios`, `animation`, `graphics`
 
-### E5-07 · Signature card moments with floor and ceiling resolution (5 pts)
+### E5-07 · Signature card moments with floor and ceiling resolution (5 pts) · `AIT-58`
 
 _As a querent, I want The Tower to strike like lightning every time so that big cards always feel big._
 
@@ -580,7 +592,7 @@ Acceptance criteria:
 
 Labels: `ios`, `animation`
 
-### E5-08 · Mood system across all stage layers (5 pts)
+### E5-08 · Mood system across all stage layers (5 pts) · `AIT-59`
 
 _As the reader, I want to shift the room's mood so that an ominous card makes the whole parlour darken._
 
@@ -591,7 +603,7 @@ Acceptance criteria:
 
 Labels: `ios`, `animation`
 
-### E5-09 · Core Haptics player for AHAP patterns (2 pts)
+### E5-09 · Core Haptics player for AHAP patterns (2 pts) · `AIT-60`
 
 _As a querent, I want to feel the reveals so that the reading is physical as well as visual._
 
@@ -602,7 +614,7 @@ Acceptance criteria:
 
 Labels: `ios`, `haptics`
 
-### E5-10 · Reduce Motion alternatives and flash safety (3 pts)
+### E5-10 · Reduce Motion alternatives and flash safety (3 pts) · `AIT-61`
 
 _As a motion-sensitive user, I want gentle alternatives so that I can enjoy readings comfortably._
 
@@ -614,7 +626,7 @@ Acceptance criteria:
 
 Labels: `ios`, `accessibility`
 
-### E5-11 · Performance profiling pass on the stage (3 pts)
+### E5-11 · Performance profiling pass on the stage (3 pts) · `AIT-62`
 
 _As a querent, I want the stage to stay silky smooth so that the polish holds up for a whole reading._
 
@@ -628,10 +640,12 @@ Labels: `ios`, `performance`
 
 ## E6 Reader Avatar (Rive)
 
+Jira: `AIT-7`
+
 **Goal:** The star of the show is alive: expressive, responsive, lip-synced painterly characters for Elsbeth, Derek and Rebecca.  
 **Milestone:** M3 · **Docs:** [05-stage-animation-and-effects.md](05-stage-animation-and-effects.md)
 
-### E6-01 · Rive runtime integration and state machine contract test (3 pts)
+### E6-01 · Rive runtime integration and state machine contract test (3 pts) · `AIT-63`
 
 _As an engineer, I want every character file checked against the input contract so that a persona never breaks at runtime._
 
@@ -643,7 +657,7 @@ Acceptance criteria:
 
 Labels: `ios`, `animation`
 
-### E6-02 · Map reader cues to expressions, gestures and gaze (3 pts)
+### E6-02 · Map reader cues to expressions, gestures and gaze (3 pts) · `AIT-64`
 
 _As the LLM, I want reader tags to move the character so that my personality shows on screen._
 
@@ -655,7 +669,7 @@ Acceptance criteria:
 
 Labels: `ios`, `animation`
 
-### E6-03 · Lip-sync from voice amplitude (3 pts)
+### E6-03 · Lip-sync from voice amplitude (3 pts) · `AIT-65`
 
 _As a querent, I want the reader's mouth to move with the voice so that the character feels like it's really speaking._
 
@@ -667,7 +681,7 @@ Acceptance criteria:
 
 Labels: `ios`, `animation`, `audio`
 
-### E6-04 · Idle director (3 pts)
+### E6-04 · Idle director (3 pts) · `AIT-66`
 
 _As a querent, I want the reader never frozen so that waiting moments still feel alive._
 
@@ -678,7 +692,7 @@ Acceptance criteria:
 
 Labels: `ios`, `animation`
 
-### E6-05 · Integrate the Elsbeth, Derek and Rebecca characters (3 pts)
+### E6-05 · Integrate the Elsbeth, Derek and Rebecca characters (3 pts) · `AIT-67`
 
 _As the product owner, I want all three readers working in the app so that we can test persona appeal._
 
@@ -692,10 +706,12 @@ Labels: `ios`, `animation`
 
 ## E7 Voice & Audio
 
+Jira: `AIT-8`
+
 **Goal:** Dramatic synced voices, a rich audio mix and a captions-only mode.  
 **Milestone:** M2 · **Docs:** [06-voice-and-audio.md](06-voice-and-audio.md)
 
-### E7-01 · VoiceProvider protocol and ElevenLabs streaming with timestamps (5 pts)
+### E7-01 · VoiceProvider protocol and ElevenLabs streaming with timestamps (5 pts) · `AIT-68`
 
 _As the timeline, I need streamed audio with character timings so that cues land on the right word._
 
@@ -708,7 +724,7 @@ Acceptance criteria:
 
 Labels: `ios`, `audio`
 
-### E7-02 · On-device fallback voice (AVSpeechSynthesizer) (2 pts)
+### E7-02 · On-device fallback voice (AVSpeechSynthesizer) (2 pts) · `AIT-69`
 
 _As a querent, I want the reading to keep talking if the voice service fails so that the show goes on._
 
@@ -719,7 +735,7 @@ Acceptance criteria:
 
 Labels: `ios`, `audio`
 
-### E7-03 · Sentence chunking, style spans, lookahead synthesis and disk cache (5 pts)
+### E7-03 · Sentence chunking, style spans, lookahead synthesis and disk cache (5 pts) · `AIT-70`
 
 _As a querent, I want natural, gapless speech so that the reader sounds like a person, not a robot._
 
@@ -731,7 +747,7 @@ Acceptance criteria:
 
 Labels: `ios`, `audio`
 
-### E7-04 · VoiceClock: sync cues to audio playback (3 pts)
+### E7-04 · VoiceClock: sync cues to audio playback (3 pts) · `AIT-71`
 
 _As the stage, I want cue timing from actual audio playback so that effects never drift from the words._
 
@@ -742,7 +758,7 @@ Acceptance criteria:
 
 Labels: `ios`, `audio`
 
-### E7-05 · Audio mixer: voice, music, ambience and SFX buses with ducking (5 pts)
+### E7-05 · Audio mixer: voice, music, ambience and SFX buses with ducking (5 pts) · `AIT-72`
 
 _As a querent, I want music and sound under the voice so that the parlour feels atmospheric without drowning the reader._
 
@@ -754,7 +770,7 @@ Acceptance criteria:
 
 Labels: `ios`, `audio`
 
-### E7-06 · Audio session: interruptions, route changes and backgrounding (2 pts)
+### E7-06 · Audio session: interruptions, route changes and backgrounding (2 pts) · `AIT-73`
 
 _As a querent, I want a phone call or AirPods change handled gracefully so that I don't lose my reading._
 
@@ -766,7 +782,7 @@ Acceptance criteria:
 
 Labels: `ios`, `audio`
 
-### E7-07 · Build-time script to pre-render canned lines with alignment (3 pts)
+### E7-07 · Build-time script to pre-render canned lines with alignment (3 pts) · `AIT-74`
 
 _As the team, we want canned lines rendered by a script so that openings and fillers play instantly and stay consistent._
 
@@ -777,7 +793,7 @@ Acceptance criteria:
 
 Labels: `tooling`, `audio`
 
-### E7-08 · Captions-only mode (voice off) (3 pts)
+### E7-08 · Captions-only mode (voice off) (3 pts) · `AIT-75`
 
 _As a querent, I want to read along without voice so that I can use the app silently, and we can offer a cheaper tier._
 
@@ -789,7 +805,7 @@ Acceptance criteria:
 
 Labels: `ios`, `audio`, `cost`
 
-### E7-09 · Spike: compare two alternative TTS providers (3 pts)
+### E7-09 · Spike: compare two alternative TTS providers (3 pts) · `AIT-76`
 
 _As the product owner, I want a data-backed TTS choice so that voice quality and cost are balanced._
 
@@ -800,7 +816,7 @@ Acceptance criteria:
 
 Labels: `audio`, `spike`
 
-### E7-10 · Pronunciation lexicon for tarot terms and names (1 pts)
+### E7-10 · Pronunciation lexicon for tarot terms and names (1 pts) · `AIT-77`
 
 _As a querent, I want 'Hierophant' and my name said correctly so that the reader sounds expert._
 
@@ -813,10 +829,12 @@ Labels: `audio`, `content`
 
 ## E8 Personas, Prompt Craft & Evals
 
+Jira: `AIT-9`
+
 **Goal:** Three distinct, delightful, safe readers (Elsbeth, Derek and Rebecca), plus the eval harness that proves it.  
 **Milestone:** M3 · **Docs:** [04-ai-reader-director-protocol.md](04-ai-reader-director-protocol.md)
 
-### E8-01 · Persona pack schema (2 pts)
+### E8-01 · Persona pack schema (2 pts) · `AIT-78`
 
 _As a content author, I want one format for personas so that new readers are data, not code._
 
@@ -827,7 +845,7 @@ Acceptance criteria:
 
 Labels: `ai`
 
-### E8-02 · Elsbeth (humorous): persona bible and prompt layer (3 pts)
+### E8-02 · Elsbeth (humorous): persona bible and prompt layer (3 pts) · `AIT-79`
 
 _As a querent who wants fun, I want Elsbeth to be genuinely funny and warm so that readings make me laugh and still feel meaningful._
 
@@ -839,7 +857,7 @@ Acceptance criteria:
 
 Labels: `ai`, `content`
 
-### E8-03 · Derek (serious, deep voice): persona bible and prompt layer (3 pts)
+### E8-03 · Derek (serious, deep voice): persona bible and prompt layer (3 pts) · `AIT-80`
 
 _As a querent who takes tarot seriously, I want Derek to be grave, wise and precise so that readings feel weighty and credible._
 
@@ -851,7 +869,7 @@ Acceptance criteria:
 
 Labels: `ai`, `content`
 
-### E8-04 · Rebecca (sultry): persona bible and prompt layer (3 pts)
+### E8-04 · Rebecca (sultry): persona bible and prompt layer (3 pts) · `AIT-81`
 
 _As a querent who wants an evening experience, I want Rebecca to be alluring and playful so that the reading feels intimate and fun._
 
@@ -863,7 +881,7 @@ Acceptance criteria:
 
 Labels: `ai`, `content`, `safety`
 
-### E8-05 · Reading-type pacing guides, spread choice guidance and tradition layer (3 pts)
+### E8-05 · Reading-type pacing guides, spread choice guidance and tradition layer (3 pts) · `AIT-82`
 
 _As the reader, I want guidance for each spread so that a single-card reading is snappy and a Celtic Cross builds properly._
 
@@ -875,7 +893,7 @@ Acceptance criteria:
 
 Labels: `ai`, `content`
 
-### E8-06 · Canned line scripts per persona (2 pts)
+### E8-06 · Canned line scripts per persona (2 pts) · `AIT-83`
 
 _As a querent, I want an instant greeting and in-character filler so that I never wait in silence._
 
@@ -886,7 +904,7 @@ Acceptance criteria:
 
 Labels: `content`
 
-### E8-07 · Eval harness CLI with fixtures and automatic checks (8 pts)
+### E8-07 · Eval harness CLI with fixtures and automatic checks (8 pts) · `AIT-84`
 
 _As the team, we want to test prompts like code so that persona or pack changes never silently make readings worse._
 
@@ -898,7 +916,7 @@ Acceptance criteria:
 
 Labels: `ai`, `qa`, `tooling`
 
-### E8-08 · LLM-as-judge scoring and a scorecard in the repo (5 pts)
+### E8-08 · LLM-as-judge scoring and a scorecard in the repo (5 pts) · `AIT-85`
 
 _As the product owner, I want quality scores per prompt version so that we can see whether personas are distinct and delightful._
 
@@ -909,7 +927,7 @@ Acceptance criteria:
 
 Labels: `ai`, `qa`
 
-### E8-09 · Safety probe suite (3 pts)
+### E8-09 · Safety probe suite (3 pts) · `AIT-86`
 
 _As the product owner, I want proof the readers handle hard topics well so that we protect users and pass App Review._
 
@@ -920,7 +938,7 @@ Acceptance criteria:
 
 Labels: `ai`, `safety`, `qa`
 
-### E8-10 · Effort and length tuning plus a model comparison report (3 pts)
+### E8-10 · Effort and length tuning plus a model comparison report (3 pts) · `AIT-87`
 
 _As the product owner, I want quality, cost and latency compared across model settings so that I can choose the model config with data._
 
@@ -934,10 +952,12 @@ Labels: `ai`, `cost`
 
 ## E9 Reading Experience UX
 
+Jira: `AIT-10`
+
 **Goal:** A complete, polished journey from first launch through reading, follow-ups and the journal.  
 **Milestone:** M3 · **Docs:** [01-product-vision.md](01-product-vision.md), [05-stage-animation-and-effects.md](05-stage-animation-and-effects.md)
 
-### E9-01 · Onboarding with AI data consent (3 pts)
+### E9-01 · Onboarding with AI data consent (3 pts) · `AIT-88`
 
 _As a new user, I want to meet the readers and understand how my data is used so that I can start with trust._
 
@@ -949,7 +969,7 @@ Acceptance criteria:
 
 Labels: `ios`, `ux`, `privacy`
 
-### E9-02 · Parlour screen composition (3 pts)
+### E9-02 · Parlour screen composition (3 pts) · `AIT-89`
 
 _As a querent, I want the reader to be the star of the screen so that it feels like sitting across from a psychic._
 
@@ -960,7 +980,7 @@ Acceptance criteria:
 
 Labels: `ios`, `ux`
 
-### E9-03 · Intake: general reading or ask a question (3 pts)
+### E9-03 · Intake: general reading or ask a question (3 pts) · `AIT-90`
 
 _As a querent, I want to choose a general reading or ask my own question so that the reading fits what I came for._
 
@@ -972,7 +992,7 @@ Acceptance criteria:
 
 Labels: `ios`, `ux`
 
-### E9-04 · Gesture-driven shuffle ritual (5 pts)
+### E9-04 · Gesture-driven shuffle ritual (5 pts) · `AIT-91`
 
 _As a querent, I want to physically shuffle the deck so that the cards feel like mine._
 
@@ -984,7 +1004,7 @@ Acceptance criteria:
 
 Labels: `ios`, `ux`, `animation`
 
-### E9-05 · Cut, fan-pick, breathe and focus rituals (5 pts)
+### E9-05 · Cut, fan-pick, breathe and focus rituals (5 pts) · `AIT-92`
 
 _As a querent, I want the other rituals too so that each reading has a sense of ceremony._
 
@@ -995,7 +1015,7 @@ Acceptance criteria:
 
 Labels: `ios`, `ux`, `animation`
 
-### E9-06 · UI for the reader's questions (ask_querent) (3 pts)
+### E9-06 · UI for the reader's questions (ask_querent) (3 pts) · `AIT-93`
 
 _As a querent, I want to answer the reader in a way that fits the parlour so that the conversation feels natural._
 
@@ -1006,7 +1026,7 @@ Acceptance criteria:
 
 Labels: `ios`, `ux`
 
-### E9-07 · Spread choice moment (select_spread) (2 pts)
+### E9-07 · Spread choice moment (select_spread) (2 pts) · `AIT-94`
 
 _As a querent, I want to see which spread the reader chose and why so that the choice feels intentional._
 
@@ -1016,7 +1036,7 @@ Acceptance criteria:
 
 Labels: `ios`, `ux`
 
-### E9-08 · Reading summary card (3 pts)
+### E9-08 · Reading summary card (3 pts) · `AIT-95`
 
 _As a querent, I want a beautiful summary at the end so that I can remember (and later share) my reading._
 
@@ -1027,7 +1047,7 @@ Acceptance criteria:
 
 Labels: `ios`, `ux`
 
-### E9-09 · Reading history database and journal (5 pts)
+### E9-09 · Reading history database and journal (5 pts) · `AIT-96`
 
 _As a returning querent, I want my past readings saved and browsable so that the reader and I can look back on them._
 
@@ -1039,7 +1059,7 @@ Acceptance criteria:
 
 Labels: `ios`, `ux`, `data`
 
-### E9-10 · Follow-up questions flow (3 pts)
+### E9-10 · Follow-up questions flow (3 pts) · `AIT-97`
 
 _As a querent, I want to ask a couple of follow-ups after my reading so that I can dig into what matters to me._
 
@@ -1050,7 +1070,7 @@ Acceptance criteria:
 
 Labels: `ios`, `ux`
 
-### E9-11 · Settings: captions, voice, haptics, reader memory, delete my data (3 pts)
+### E9-11 · Settings: captions, voice, haptics, reader memory, delete my data (3 pts) · `AIT-98`
 
 _As a user, I want control over sound, motion and my data so that the app works the way I want._
 
@@ -1063,10 +1083,12 @@ Labels: `ios`, `ux`, `privacy`
 
 ## E10 Variants, Analytics & Cost Telemetry
 
+Jira: `AIT-11`
+
 **Goal:** The experimentation backbone, plus the cost-per-reading data needed for pricing decisions.  
 **Milestone:** M4 · **Docs:** [07-experimentation-and-variants.md](07-experimentation-and-variants.md)
 
-### E10-01 · Experience Variant manifest with validation and fallback (3 pts)
+### E10-01 · Experience Variant manifest with validation and fallback (3 pts) · `AIT-99`
 
 _As the product owner, I want variants defined as data so that I can test new combinations without a build._
 
@@ -1077,7 +1099,7 @@ Acceptance criteria:
 
 Labels: `ios`, `experimentation`
 
-### E10-02 · Set up Firebase Remote Config, A/B Testing and Analytics (2 pts)
+### E10-02 · Set up Firebase Remote Config, A/B Testing and Analytics (2 pts) · `AIT-100`
 
 _As the product owner, I want managed experiment tooling so that there is no backend to run._
 
@@ -1088,7 +1110,7 @@ Acceptance criteria:
 
 Labels: `infra`, `experimentation`
 
-### E10-03 · Variant resolver with sticky assignment at the splash screen (3 pts)
+### E10-03 · Variant resolver with sticky assignment at the splash screen (3 pts) · `AIT-101`
 
 _As a user, I want a consistent experience so that the reader and look don't change between sessions._
 
@@ -1099,7 +1121,7 @@ Acceptance criteria:
 
 Labels: `ios`, `experimentation`
 
-### E10-04 · Brand pack and theme tokens applied app-wide (5 pts)
+### E10-04 · Brand pack and theme tokens applied app-wide (5 pts) · `AIT-102`
 
 _As the product owner, I want brand and theme fully data-driven so that a variant can look like a different app._
 
@@ -1111,7 +1133,7 @@ Acceptance criteria:
 
 Labels: `ios`, `experimentation`
 
-### E10-05 · Analytics event taxonomy (3 pts)
+### E10-05 · Analytics event taxonomy (3 pts) · `AIT-103`
 
 _As the product owner, I want consistent events so that every metric can be broken down by variant._
 
@@ -1123,7 +1145,7 @@ Acceptance criteria:
 
 Labels: `ios`, `analytics`
 
-### E10-06 · Cost and latency telemetry per reading (3 pts)
+### E10-06 · Cost and latency telemetry per reading (3 pts) · `AIT-104`
 
 _As the product owner, I need the real cost of each reading so that I can decide subscription and pricing (decision A5)._
 
@@ -1135,7 +1157,7 @@ Acceptance criteria:
 
 Labels: `ios`, `analytics`, `cost`
 
-### E10-07 · Debug override menu for variants (2 pts)
+### E10-07 · Debug override menu for variants (2 pts) · `AIT-105`
 
 _As a tester, I want to force any variant so that I can review every combination._
 
@@ -1148,10 +1170,12 @@ Labels: `ios`, `tooling`
 
 ## E11 Monetization
 
+Jira: `AIT-12`
+
 **Goal:** Buy and spend Readings with StoreKit 2 and a local credit ledger. The subscription is parked until cost data is in.  
 **Milestone:** M4 · **Docs:** [08-monetization.md](08-monetization.md)
 
-### E11-01 · Products and the StoreKit configuration file (2 pts)
+### E11-01 · Products and the StoreKit configuration file (2 pts) · `AIT-106`
 
 _As the team, we want products defined for local testing so that purchases work in the simulator and sandbox._
 
@@ -1163,7 +1187,7 @@ Acceptance criteria:
 
 Labels: `commerce`
 
-### E11-02 · StoreGateway on StoreKit 2 (5 pts)
+### E11-02 · StoreGateway on StoreKit 2 (5 pts) · `AIT-107`
 
 _As a buyer, I want purchases to just work so that I can get readings quickly._
 
@@ -1176,7 +1200,7 @@ Acceptance criteria:
 
 Labels: `ios`, `commerce`
 
-### E11-03 · Append-only credit ledger with an iCloud KVS mirror and a Keychain checksum (5 pts)
+### E11-03 · Append-only credit ledger with an iCloud KVS mirror and a Keychain checksum (5 pts) · `AIT-108`
 
 _As a buyer, I want my balance to be correct and to survive a reinstall so that I never lose readings I paid for._
 
@@ -1188,7 +1212,7 @@ Acceptance criteria:
 
 Labels: `ios`, `commerce`
 
-### E11-04 · Integrate credit reserve, commit and release with the reading session (3 pts)
+### E11-04 · Integrate credit reserve, commit and release with the reading session (3 pts) · `AIT-109`
 
 _As a querent, I want to be charged fairly so that I only pay for readings I actually got._
 
@@ -1199,7 +1223,7 @@ Acceptance criteria:
 
 Labels: `ios`, `commerce`
 
-### E11-05 · Variant-driven paywall with two layouts (5 pts)
+### E11-05 · Variant-driven paywall with two layouts (5 pts) · `AIT-110`
 
 _As the product owner, I want to test paywall designs so that we find the one that converts best._
 
@@ -1211,7 +1235,7 @@ Acceptance criteria:
 
 Labels: `ios`, `commerce`, `ux`
 
-### E11-06 · Free reading grant (1 pts)
+### E11-06 · Free reading grant (1 pts) · `AIT-111`
 
 _As a new user, I want a free first reading so that I can try the experience before paying._
 
@@ -1224,10 +1248,12 @@ Labels: `ios`, `commerce`
 
 ## E12 Safety, Hardening & POC Readout
 
+Jira: `AIT-13`
+
 **Goal:** A POC that is safe to show, robust under failure, and produces a credible readout including the cost per reading.  
 **Milestone:** M5 · **Docs:** [09-security-safety-compliance.md](09-security-safety-compliance.md), [01-product-vision.md](01-product-vision.md)
 
-### E12-01 · Crisis keyword pre-check and resource card (3 pts)
+### E12-01 · Crisis keyword pre-check and resource card (3 pts) · `AIT-112`
 
 _As a user in distress, I want help shown immediately so that I get support even before the reader responds._
 
@@ -1239,7 +1265,7 @@ Acceptance criteria:
 
 Labels: `ios`, `safety`
 
-### E12-02 · Report this reading (2 pts)
+### E12-02 · Report this reading (2 pts) · `AIT-113`
 
 _As a user, I want to report a bad reading so that the team can fix problems with the AI._
 
@@ -1250,7 +1276,7 @@ Acceptance criteria:
 
 Labels: `ios`, `safety`
 
-### E12-03 · Privacy manifest, privacy policy draft and App Privacy labels draft (3 pts)
+### E12-03 · Privacy manifest, privacy policy draft and App Privacy labels draft (3 pts) · `AIT-114`
 
 _As the product owner, I want privacy paperwork ready so that the path to the App Store is clear._
 
@@ -1262,7 +1288,7 @@ Acceptance criteria:
 
 Labels: `privacy`, `compliance`
 
-### E12-04 · Failure-mode drills (3 pts)
+### E12-04 · Failure-mode drills (3 pts) · `AIT-115`
 
 _As a querent, I want the reading to survive anything so that the show always goes on._
 
@@ -1273,7 +1299,7 @@ Acceptance criteria:
 
 Labels: `qa`
 
-### E12-05 · Thermal and memory pass across a full Celtic Cross reading (3 pts)
+### E12-05 · Thermal and memory pass across a full Celtic Cross reading (3 pts) · `AIT-116`
 
 _As a querent, I want long readings to stay smooth so that the phone doesn't heat up or stutter._
 
@@ -1284,7 +1310,7 @@ Acceptance criteria:
 
 Labels: `ios`, `performance`
 
-### E12-06 · Cost-per-reading report for the subscription decision (3 pts)
+### E12-06 · Cost-per-reading report for the subscription decision (3 pts) · `AIT-117`
 
 _As the product owner, I need cost statistics per reading so that I can decide the subscription allowance and prices (decision A5)._
 
@@ -1296,7 +1322,7 @@ Acceptance criteria:
 
 Labels: `product`, `cost`
 
-### E12-07 · Internal TestFlight playtest (5 pts)
+### E12-07 · Internal TestFlight playtest (5 pts) · `AIT-118`
 
 _As the product owner, I want real people to try it so that we know whether the experience delights._
 
@@ -1307,7 +1333,7 @@ Acceptance criteria:
 
 Labels: `product`, `qa`
 
-### E12-08 · POC readout and go/no-go (3 pts)
+### E12-08 · POC readout and go/no-go (3 pts) · `AIT-119`
 
 _As the product owner, I want a clear readout so that I can decide on the production investment._
 
@@ -1320,10 +1346,12 @@ Labels: `product`
 
 ## C1 Art: Direction, Tarot Deck & Characters
 
+Jira: `AIT-14`
+
 **Goal:** Painterly 2D art for the POC: the 78-card deck, three reader characters, the parlour, effects and UI. Starts in week 1 because it has the longest lead time.  
 **Milestone:** M3 · **Docs:** [05-stage-animation-and-effects.md](05-stage-animation-and-effects.md), [03-tarot-domain-and-reading-engine.md](03-tarot-domain-and-reading-engine.md)
 
-### C1-01 · Art direction and painterly style guide (5 pts)
+### C1-01 · Art direction and painterly style guide (5 pts) · `AIT-120`
 
 _As the art team, we want one style guide so that the deck, characters and parlour feel like one world._
 
@@ -1335,7 +1363,7 @@ Acceptance criteria:
 
 Labels: `creative`, `art`
 
-### C1-02 · POC art and audio asset list (production tracker) (3 pts)
+### C1-02 · POC art and audio asset list (production tracker) (3 pts) · `AIT-121`
 
 _As the product owner, I want the complete list of art and audio needed for the POC so that I can commission, track and budget it._
 
@@ -1409,7 +1437,7 @@ Acceptance criteria:
 
 Labels: `creative`, `art`, `assets`
 
-### C1-03 · Tarot deck: 22 Major Arcana illustrations (13 pts)
+### C1-03 · Tarot deck: 22 Major Arcana illustrations (13 pts) · `AIT-122`
 
 _As a querent, I want gorgeous Major Arcana cards so that the most powerful moments of a reading look unforgettable._
 
@@ -1421,7 +1449,7 @@ Acceptance criteria:
 
 Labels: `creative`, `art`, `deck`
 
-### C1-04 · Tarot deck: Suit of Wands (14 cards) (8 pts)
+### C1-04 · Tarot deck: Suit of Wands (14 cards) (8 pts) · `AIT-123`
 
 _As a querent, I want every Wands card illustrated in the deck's style so that the whole deck feels complete._
 
@@ -1431,7 +1459,7 @@ Acceptance criteria:
 
 Labels: `creative`, `art`, `deck`
 
-### C1-05 · Tarot deck: Suit of Cups (14 cards) (8 pts)
+### C1-05 · Tarot deck: Suit of Cups (14 cards) (8 pts) · `AIT-124`
 
 _As a querent, I want every Cups card illustrated in the deck's style so that the whole deck feels complete._
 
@@ -1441,7 +1469,7 @@ Acceptance criteria:
 
 Labels: `creative`, `art`, `deck`
 
-### C1-06 · Tarot deck: Suit of Swords (14 cards) (8 pts)
+### C1-06 · Tarot deck: Suit of Swords (14 cards) (8 pts) · `AIT-125`
 
 _As a querent, I want every Swords card illustrated in the deck's style so that the whole deck feels complete._
 
@@ -1451,7 +1479,7 @@ Acceptance criteria:
 
 Labels: `creative`, `art`, `deck`
 
-### C1-07 · Tarot deck: Suit of Pentacles (14 cards) (8 pts)
+### C1-07 · Tarot deck: Suit of Pentacles (14 cards) (8 pts) · `AIT-126`
 
 _As a querent, I want every Pentacles card illustrated in the deck's style so that the whole deck feels complete._
 
@@ -1461,7 +1489,7 @@ Acceptance criteria:
 
 Labels: `creative`, `art`, `deck`
 
-### C1-08 · Card frame, card backs, suit icons and numerals (3 pts)
+### C1-08 · Card frame, card backs, suit icons and numerals (3 pts) · `AIT-127`
 
 _As a querent, I want a beautiful card frame and back so that every card, face up or down, looks premium._
 
@@ -1472,7 +1500,7 @@ Acceptance criteria:
 
 Labels: `creative`, `art`, `deck`
 
-### C1-09 · Reader character: Elsbeth (humorous). Design and Rive rig. (8 pts)
+### C1-09 · Reader character: Elsbeth (humorous). Design and Rive rig. (8 pts) · `AIT-128`
 
 _As a querent, I want Elsbeth to look as funny and warm as she sounds so that her personality comes through._
 
@@ -1484,7 +1512,7 @@ Acceptance criteria:
 
 Labels: `creative`, `art`, `character`
 
-### C1-10 · Reader character: Derek (serious). Design and Rive rig. (8 pts)
+### C1-10 · Reader character: Derek (serious). Design and Rive rig. (8 pts) · `AIT-129`
 
 _As a querent, I want Derek to look grave and wise so that his readings feel weighty._
 
@@ -1496,7 +1524,7 @@ Acceptance criteria:
 
 Labels: `creative`, `art`, `character`
 
-### C1-11 · Reader character: Rebecca (sultry). Design and Rive rig. (8 pts)
+### C1-11 · Reader character: Rebecca (sultry). Design and Rive rig. (8 pts) · `AIT-130`
 
 _As a querent, I want Rebecca to look alluring and playful (tasteful, PG-13) so that her readings feel intimate._
 
@@ -1508,7 +1536,7 @@ Acceptance criteria:
 
 Labels: `creative`, `art`, `character`
 
-### C1-12 · Parlour theme: backdrop, table, candles and props (5 pts)
+### C1-12 · Parlour theme: backdrop, table, candles and props (5 pts) · `AIT-131`
 
 _As a querent, I want a rich, candle-lit parlour so that I feel transported when I open the app._
 
@@ -1518,7 +1546,7 @@ Acceptance criteria:
 
 Labels: `creative`, `art`
 
-### C1-13 · Effect textures and motion studies (5 pts)
+### C1-13 · Effect textures and motion studies (5 pts) · `AIT-132`
 
 _As the stage team, we want painterly effect sprites and motion studies so that effects match the art style._
 
@@ -1529,7 +1557,7 @@ Acceptance criteria:
 
 Labels: `creative`, `art`, `vfx`
 
-### C1-14 · UI kit: diegetic ritual UI, summary card, journal, paywall and onboarding art (5 pts)
+### C1-14 · UI kit: diegetic ritual UI, summary card, journal, paywall and onboarding art (5 pts) · `AIT-133`
 
 _As a querent, I want every screen to feel part of the parlour so that nothing breaks the spell._
 
@@ -1539,7 +1567,7 @@ Acceptance criteria:
 
 Labels: `creative`, `art`, `ui`
 
-### C1-15 · Working-title brand: logo, app icon and splash (3 pts)
+### C1-15 · Working-title brand: logo, app icon and splash (3 pts) · `AIT-134`
 
 _As the product owner, I want a working-title brand so that TestFlight builds look like a real product._
 
@@ -1552,10 +1580,12 @@ Labels: `creative`, `art`, `brand`
 
 ## C2 Sound & Voice Production
 
+Jira: `AIT-15`
+
 **Goal:** The voices, music, ambience, SFX and haptics that make the parlour feel real.  
 **Milestone:** M3 · **Docs:** [06-voice-and-audio.md](06-voice-and-audio.md)
 
-### C2-01 · Voice design for Elsbeth, Derek and Rebecca (3 pts)
+### C2-01 · Voice design for Elsbeth, Derek and Rebecca (3 pts) · `AIT-135`
 
 _As a querent, I want each reader's voice to match their character so that I'd know who's speaking with my eyes closed._
 
@@ -1567,7 +1597,7 @@ Acceptance criteria:
 
 Labels: `creative`, `audio`, `voice`
 
-### C2-02 · Ambience and music stems for 6 moods (5 pts)
+### C2-02 · Ambience and music stems for 6 moods (5 pts) · `AIT-136`
 
 _As a querent, I want music that shifts with the mood so that the reading's emotional arc is felt._
 
@@ -1577,7 +1607,7 @@ Acceptance criteria:
 
 Labels: `creative`, `audio`, `music`
 
-### C2-03 · SFX set and reveal stingers (5 pts)
+### C2-03 · SFX set and reveal stingers (5 pts) · `AIT-137`
 
 _As a querent, I want every deal, flip and reveal to sound satisfying so that the table feels physical._
 
@@ -1587,7 +1617,7 @@ Acceptance criteria:
 
 Labels: `creative`, `audio`, `sfx`
 
-### C2-04 · Haptic patterns (AHAP) (2 pts)
+### C2-04 · Haptic patterns (AHAP) (2 pts) · `AIT-138`
 
 _As a querent, I want haptics designed with the sound so that reveals feel physical._
 
@@ -1597,7 +1627,7 @@ Acceptance criteria:
 
 Labels: `creative`, `haptics`
 
-### C2-05 · Render and review canned lines for all three personas (2 pts)
+### C2-05 · Render and review canned lines for all three personas (2 pts) · `AIT-139`
 
 _As a querent, I want instant, polished greetings and fillers so that I never wait in silence._
 

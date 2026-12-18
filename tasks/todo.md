@@ -31,7 +31,7 @@ See the commit message and `planning/README.md`. All Mermaid blocks were rendere
 - [x] Author backlog as data: `planning/jira/backlog.json` (15 epics, 124 stories, incl. C1-02 art/audio asset list)
 - [x] `planning/jira/jira_backlog.py`: render Markdown, check credentials, idempotent create (epics → stories with parent links, story points if the field exists)
 - [x] Render `planning/12-backlog.md`; re-validate all Mermaid diagrams
-- [ ] Create issues in Jira project AIT — blocked on Jira credentials (no Jira connector/CLI in this session)
+- [x] Create issues in Jira project AIT (AIT-1..AIT-139: 15 epics, 124 stories; points kept in descriptions, no points field on the project)
 
 ## Review
 
