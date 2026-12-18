@@ -202,6 +202,19 @@ class Jira:
     def create(self, fields):
         return self.call("POST", "/rest/api/3/issue", {"fields": fields})["key"]
 
+    def transition(self, key, status):
+        """Move an issue to the named status. No-op if it is already there."""
+        current = self.call("GET", f"/rest/api/3/issue/{key}?fields=status")["fields"]["status"]["name"]
+        if current.lower() == status.lower():
+            return current, False
+        options = self.call("GET", f"/rest/api/3/issue/{key}/transitions")["transitions"]
+        match = next((o for o in options if o["to"]["name"].lower() == status.lower()), None)
+        if not match:
+            names = sorted({o["to"]["name"] for o in options})
+            raise RuntimeError(f"{key}: no transition to '{status}' from '{current}'. Available: {names}")
+        self.call("POST", f"/rest/api/3/issue/{key}/transitions", {"transition": {"id": match["id"]}})
+        return current, True
+
     def count_backlog_issues(self, project):
         jql = f'project = "{project}" AND labels = "{BACKLOG_LABEL}"'
         try:
@@ -303,6 +316,16 @@ def cmd_create(data, dry_run, force):
     print(f"Done. Issue keys saved to {KEYS_FILE.name}.")
 
 
+def cmd_move(ids, status):
+    """Move issues to a status. Accepts Jira keys (AIT-16) or backlog ids (E0-01, or E0 for an epic)."""
+    keys = load_keys()
+    jira = Jira()
+    for item in ids:
+        key = keys.get(item, item)
+        before, moved = jira.transition(key, status)
+        print(f"  {key:<8} {item:<6} {before} -> {status}" if moved else f"  {key:<8} {item:<6} already {before}")
+
+
 def main():
     p = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     sub = p.add_subparsers(dest="cmd", required=True)
@@ -311,12 +334,17 @@ def main():
     c = sub.add_parser("create")
     c.add_argument("--dry-run", action="store_true")
     c.add_argument("--force", action="store_true")
+    m = sub.add_parser("move", help="move issues to a status, e.g. move --to 'In Progress' E0 E0-01")
+    m.add_argument("--to", required=True, help="target status name, e.g. 'In Progress' or 'Done'")
+    m.add_argument("ids", nargs="+", help="Jira keys or backlog ids")
     args = p.parse_args()
     data = load_backlog()
     if args.cmd == "render":
         render_markdown(data)
     elif args.cmd == "check":
         cmd_check(data)
+    elif args.cmd == "move":
+        cmd_move(args.ids, args.to)
     else:
         cmd_create(data, args.dry_run, args.force)
 

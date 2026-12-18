@@ -1,0 +1,52 @@
+# XcodeGen spec. Run `make project` to generate TarotReader.xcodeproj (git-ignored).
+name: TarotReader
+options:
+  bundleIdPrefix: com.marchend
+  deploymentTarget:
+    iOS: "18.0"
+  createIntermediateGroups: true
+packages:
+  ReaderKit:
+    path: Packages/ReaderKit
+targets:
+  TarotReader:
+    type: application
+    platform: iOS
+    sources:
+      - App
+    configFiles:
+      Debug: Config/Base.xcconfig
+      Release: Config/Base.xcconfig
+    info:
+      path: App/Info.plist
+      properties:
+        CFBundleDisplayName: Tarot Reader
+        CFBundleShortVersionString: $(MARKETING_VERSION)
+        CFBundleVersion: $(CURRENT_PROJECT_VERSION)
+        UILaunchScreen: {}
+        UISupportedInterfaceOrientations: [UIInterfaceOrientationPortrait]
+        ITSAppUsesNonExemptEncryption: false
+        AnthropicAPIKey: $(ANTHROPIC_API_KEY)
+        ElevenLabsAPIKey: $(ELEVENLABS_API_KEY)
+    settings:
+      base:
+        ASSETCATALOG_COMPILER_APPICON_NAME: AppIcon
+        ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME: AccentColor
+    dependencies:
+      - package: ReaderKit
+        product: CoreKit
+      - package: ReaderKit
+        product: ParlourFeature
+      - package: ReaderKit
+        product: JournalFeature
+      - package: ReaderKit
+        product: PaywallFeature
+schemes:
+  TarotReader:
+    build:
+      targets:
+        TarotReader: all
+    run:
+      config: Debug
+    archive:
+      config: Release

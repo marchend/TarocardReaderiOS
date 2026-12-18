@@ -1,0 +1,18 @@
+# Secrets: never commit
+Config/Secrets.xcconfig
+*.p8
+*.mobileprovision
+
+# Generated
+TarotReader.xcodeproj/
+build/
+.build/
+.swiftpm/
+DerivedData/
+*.xcresult
+
+# Xcode user state
+xcuserdata/
+*.xcuserstate
+
+.DS_Store

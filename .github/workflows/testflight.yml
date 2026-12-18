@@ -1,0 +1,71 @@
+name: TestFlight
+
+# Uploads every main build to TestFlight for internal testers only.
+# Turned off until the repository variable TESTFLIGHT_ENABLED is "true". Setup steps: README.md, "TestFlight".
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+concurrency:
+  group: testflight
+  cancel-in-progress: false
+
+jobs:
+  upload:
+    if: ${{ vars.TESTFLIGHT_ENABLED == 'true' }}
+    runs-on: macos-26
+    timeout-minutes: 45
+    env:
+      ASC_KEY_ID: ${{ secrets.ASC_KEY_ID }}
+      ASC_ISSUER_ID: ${{ secrets.ASC_ISSUER_ID }}
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: maxim-lobanov/setup-xcode@v1
+        with:
+          xcode-version: latest-stable
+
+      - name: Install tools
+        run: brew install xcodegen
+
+      - name: Write Secrets.xcconfig and the App Store Connect key
+        env:
+          ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
+          ELEVENLABS_API_KEY: ${{ secrets.ELEVENLABS_API_KEY }}
+          DEVELOPMENT_TEAM: ${{ vars.APPLE_TEAM_ID }}
+          ASC_KEY_P8: ${{ secrets.ASC_KEY_P8 }}
+        run: |
+          {
+            echo "ANTHROPIC_API_KEY = $ANTHROPIC_API_KEY"
+            echo "ELEVENLABS_API_KEY = $ELEVENLABS_API_KEY"
+            echo "DEVELOPMENT_TEAM = $DEVELOPMENT_TEAM"
+          } > Config/Secrets.xcconfig
+          printf '%s' "$ASC_KEY_P8" > "$RUNNER_TEMP/AuthKey.p8"
+
+      - name: Archive (build number = workflow run number)
+        run: |
+          make project
+          xcodebuild archive \
+            -project TarotReader.xcodeproj -scheme TarotReader -configuration Release \
+            -destination 'generic/platform=iOS' -archivePath "$RUNNER_TEMP/TarotReader.xcarchive" \
+            CURRENT_PROJECT_VERSION=${{ github.run_number }} \
+            -allowProvisioningUpdates \
+            -authenticationKeyPath "$RUNNER_TEMP/AuthKey.p8" \
+            -authenticationKeyID "$ASC_KEY_ID" \
+            -authenticationKeyIssuerID "$ASC_ISSUER_ID"
+
+      - name: Upload to TestFlight (internal testing only)
+        run: |
+          xcodebuild -exportArchive \
+            -archivePath "$RUNNER_TEMP/TarotReader.xcarchive" -exportOptionsPlist Config/ExportOptions.plist \
+            -exportPath "$RUNNER_TEMP/export" \
+            -allowProvisioningUpdates \
+            -authenticationKeyPath "$RUNNER_TEMP/AuthKey.p8" \
+            -authenticationKeyID "$ASC_KEY_ID" \
+            -authenticationKeyIssuerID "$ASC_ISSUER_ID"
+
+      - name: Remove the key
+        if: always()
+        run: rm -f "$RUNNER_TEMP/AuthKey.p8" Config/Secrets.xcconfig
