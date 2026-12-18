@@ -2,7 +2,7 @@
 
 The reading engine is the **source of truth** for everything that must be fair, consistent and rule-bound: which cards exist, how they are shuffled and drawn, where they sit, what they mean in a given tradition and what is allowed next. It is pure Swift (`TarotDomain` + `PackKit`), has no UI and no LLM dependency, and is fully unit-tested.
 
-The POC implements one reading type. The data model is built for many from day one, so adding a Celtic Cross or a Marseille interpretation is **authoring a pack, not writing code**.
+The POC implements three reading types (Single Card Clarity, Three-Card Past / Present / Future, Celtic Cross). The data model is built for many from day one, so adding another spread or a Marseille interpretation is **authoring a pack, not writing code**.
 
 ## Domain model
 
@@ -145,7 +145,17 @@ Personas are **not** part of the tarot domain. A reading type can be performed b
 }
 ```
 
-The Celtic Cross would add 10 positions. Position `challenge` would carry `"rotation": 90` and `"crossesPosition": "present"`. The **renderer and director need no code changes** to support it.
+The Celtic Cross (also in the POC) has 10 positions. Position `challenge` carries `"rotation": 90` and `"crossesPosition": "present"`. The **renderer and director need no code changes** to support it.
+
+### POC reading catalog
+
+| Reading type | Cards | Offered for | Notes |
+|--------------|-------|-------------|-------|
+| `single_card_clarity` | 1 | Quick questions, yes/no-style questions | The shortest and cheapest reading |
+| `three_card_ppf` | 3 | General readings, most questions | The default spread |
+| `celtic_cross` | 10 | Big, complex questions | Crossing card, two-column layout. The longest and most expensive reading. |
+
+For a **general** reading the variant picks the spread. For a **question** reading the reader picks one from the catalog with the `select_spread` tool (see [04](04-ai-reader-director-protocol.md)), and the validator only accepts spreads the variant offers.
 
 ## Randomness and ritual (authenticity)
 
@@ -182,6 +192,7 @@ Every flow tool call from the LLM goes through `RuleValidator` before it touches
 
 | Check | Example rejection returned to the LLM as an error `tool_result` |
 |-------|-----------------------------------------------------------------|
+| Spread offered | `"'celtic_cross' is not offered in this reading. Offered: single_card_clarity, three_card_ppf."` |
 | Position exists | `"Unknown position 'lover'. Valid: past, present, future."` |
 | Deal order | `"Position 'future' cannot be drawn before 'present'."` |
 | No duplicates | `"Position 'past' already holds The Tower (reversed)."` |
@@ -235,7 +246,7 @@ stateDiagram-v2
     Synthesis --> FollowUp: end_reading called
     FollowUp --> FollowUp: question answered (budget left)
     FollowUp --> Closed: user leaves / budget spent
-    Closed --> [*]: credit committed, journal saved
+    Closed --> [*]: journal + reader memory saved
 
     Intake --> Failed: unrecoverable error
     Clarifying --> Failed
@@ -243,14 +254,14 @@ stateDiagram-v2
     Dealing --> Failed
     Revealing --> Failed
     Synthesis --> Failed
-    Failed --> [*]: credit released, graceful exit
+    Failed --> [*]: credit released if not yet committed
 ```
 
-- A **credit is reserved** on Begin. It is **committed** once the synthesis is delivered and **released** if the reading fails before then. See [08](08-monetization.md).
+- A **credit is reserved** on Begin. It is **committed when the second card is revealed** (for the single-card spread, when the synthesis is delivered). If the user quits or the reading fails before that, the credit is **released**. See [08](08-monetization.md).
 - The phase is passed to the LLM through tool results and short mid-conversation system messages. The validator uses it to reject tools that are not allowed in the current phase.
 
 ## Card art and content sourcing
 
-- **POC:** Pamela Colman Smith's 1909 Rider-Waite-Smith illustrations are in the public domain in the US (and in most jurisdictions now). Use a clean public-domain scan. Avoid the trademarked brand names associated with modern commercial editions.
-- **Production:** commissioned original deck art per theme is a key differentiator and an A/B variable. The `DeckPack` format makes this a drop-in.
+- **Placeholder art:** Pamela Colman Smith's 1909 Rider-Waite-Smith illustrations are in the public domain in the US (and in most jurisdictions now). Clean public-domain scans unblock engineering until the commissioned deck lands. Avoid the trademarked brand names associated with modern commercial editions.
+- **POC and production:** an original, commissioned **painterly** 78-card deck (art direction decision A2) is a key differentiator. More decks per theme become an A/B variable. The `DeckPack` format makes each one a drop-in.
 - **Meanings:** write our own structured corpus. A.E. Waite's *Pictorial Key to the Tarot* (1910, public domain) can seed it. The corpus is compact (~150–250 tokens per card per tradition). Only the drawn card's entry is sent to the LLM (in the `draw_card` result), not the whole corpus.

@@ -16,7 +16,8 @@ Architecture and the roadmap to a working POC for an iOS app where an AI-driven 
 | [08 — Monetization](08-monetization.md) | The Readings currency, products, credit ledger, StoreKit 2, no-backend trade-offs |
 | [09 — Security, Safety & Compliance](09-security-safety-compliance.md) | The API key caveat, threat model, wellbeing rules, privacy, App Store risks |
 | [10 — Roadmap & Epics](10-roadmap-and-epics.md) | Milestones M1–M5, epic dependency graph, indicative timeline, epic details, post-POC epics |
-| [11 — Decisions & Open Questions](11-decisions-and-open-questions.md) | ADR-lite decision log, questions for the product owner, risks |
+| [11 — Decisions](11-decisions-and-open-questions.md) | ADR-lite decision log, product-owner answers, risks |
+| [12 — Backlog](12-backlog.md) | Every epic and story as filed in Jira, including the art asset list |
 
 All diagrams are Mermaid, embedded in the Markdown. GitHub renders them inline.
 
@@ -40,7 +41,7 @@ flowchart LR
 
 ## The key ideas
 
-1. **The LLM is a performer, the client is the stage manager.** Claude speaks and directs through a `perform` tool whose script carries inline stage directions (`<reveal position='present' style='dramatic'/>`, `<fx name='lightning'/>`, `<reader expression='knowing_smile'/>`). Flow tools (`draw_card`, `request_ritual`, `ask_querent`, `end_reading`) hand control back to the device.
+1. **The LLM is a performer, the client is the stage manager.** Claude speaks and directs through a `perform` tool whose script carries inline stage directions (`<reveal position='present' style='dramatic'/>`, `<fx name='lightning'/>`, `<reader expression='knowing_smile'/>`). Flow tools (`select_spread`, `draw_card`, `request_ritual`, `ask_querent`, `end_reading`) hand control back to the device.
 2. **The device owns truth.** Cards are drawn with a CSPRNG shaped by the user's own shuffle and cut gestures. The LLM reacts to cards; it never chooses them. Spread rules are validated on every tool call.
 3. **One timeline, clocked by the voice.** TTS character timestamps make the lightning strike *on* the word "Tower".
 4. **Deterministic floor, LLM ceiling.** Significant cards always get a special reveal. The LLM can only make it bigger.

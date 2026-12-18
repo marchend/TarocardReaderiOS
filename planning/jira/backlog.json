@@ -1,0 +1,1391 @@
+{
+  "project": "AIT",
+  "repo_url": "https://github.com/marchend/TarocardReaderiOS/blob/main/planning",
+  "epics": [
+    {
+      "id": "E0",
+      "summary": "E0 Foundations",
+      "labels": ["infra", "ios"],
+      "milestone": "M1",
+      "goal": "A project skeleton, CI and secrets setup that every other epic builds on.",
+      "refs": ["02-architecture-overview.md"],
+      "stories": [
+        {
+          "id": "E0-01", "points": 5, "labels": ["ios", "infra"],
+          "summary": "Create the Xcode project and local Swift package structure",
+          "story": "As an engineer, I want the app split into focused Swift packages so that each area can be built and tested in isolation.",
+          "ac": [
+            "App target + packages: CoreKit, PackKit, TarotDomain, BrainKit, DirectorKit, VoiceKit, StageKit, VariantKit, CommerceKit, TelemetryKit, ParlourFeature, JournalFeature, PaywallFeature",
+            "Swift 6 language mode with strict concurrency; minimum iOS 18",
+            "Every package has a Swift Testing target with one passing test",
+            "A CI check fails if TarotDomain, PackKit or DirectorKit import UIKit or SwiftUI"
+          ]
+        },
+        {
+          "id": "E0-02", "points": 3, "labels": ["infra"],
+          "summary": "Set up CI: build, unit tests and lint on every pull request",
+          "story": "As an engineer, I want every pull request built and tested automatically so that main always stays green.",
+          "ac": [
+            "Xcode Cloud or GitHub Actions workflow runs build + all package tests on pull requests and main",
+            "SwiftLint or swift-format runs and fails the build on errors",
+            "Test results and failures are visible on the pull request"
+          ]
+        },
+        {
+          "id": "E0-03", "points": 2, "labels": ["infra", "security"],
+          "summary": "Manage API keys through a git-ignored Secrets.xcconfig",
+          "story": "As an engineer, I want API keys injected at build time so that no secret is ever committed.",
+          "ac": [
+            "Secrets.example.xcconfig committed; Secrets.xcconfig git-ignored",
+            "CI writes Secrets.xcconfig from CI secret storage",
+            "An AppConfig type exposes the keys; a missing key fails fast with a clear message in debug",
+            "A secret scan of the repo history is clean"
+          ]
+        },
+        {
+          "id": "E0-04", "points": 3, "labels": ["infra"],
+          "summary": "Ship builds from main to internal TestFlight",
+          "story": "As the product owner, I want every main build on internal TestFlight so that I can try the latest POC on my phone.",
+          "ac": [
+            "Signing, bundle id and App Store Connect record set up",
+            "Merges to main upload to an internal-only TestFlight group",
+            "Build number auto-increments"
+          ]
+        },
+        {
+          "id": "E0-05", "points": 3, "labels": ["ios"],
+          "summary": "CoreKit: logging, SwiftData container and feature flags",
+          "story": "As an engineer, I want shared logging, persistence and flag plumbing so that features don't each reinvent them.",
+          "ac": [
+            "OSLog categories per subsystem (brain, director, timeline, voice, stage, commerce)",
+            "A shared SwiftData ModelContainer with an in-memory variant for tests",
+            "A local feature-flag API that VariantKit can later back with Remote Config"
+          ]
+        },
+        {
+          "id": "E0-06", "points": 1, "labels": ["product", "security"],
+          "summary": "Create POC vendor accounts with spend limits (Anthropic, ElevenLabs)",
+          "story": "As the product owner, I want separate POC accounts with spending caps so that a leaked key can't run up a large bill.",
+          "ac": [
+            "A dedicated Anthropic Console workspace for the POC with a monthly spend limit and alerts",
+            "An ElevenLabs plan chosen and its usage alerts set",
+            "Keys stored in CI secrets only; the owner of each account is recorded"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "E1",
+      "summary": "E1 Tarot Domain & Reading Engine",
+      "labels": ["ios", "domain"],
+      "milestone": "M1",
+      "goal": "A correct, data-driven tarot core: decks, meanings, three spreads, fair randomness, rule enforcement and significance.",
+      "refs": ["03-tarot-domain-and-reading-engine.md"],
+      "stories": [
+        {
+          "id": "E1-01", "points": 5, "labels": ["ios", "domain"],
+          "summary": "Pack schemas, loader and validation",
+          "story": "As a content author, I want packs validated when they load so that a broken pack never reaches users.",
+          "ac": [
+            "JSON Schemas + Swift types for DeckPack, InterpretationPack, SpreadDefinition, ReadingType and SignificanceRules",
+            "Loader reads bundled packs and reports every error with the file and field",
+            "An invalid pack is rejected and logged; the app falls back to defaults",
+            "Unit tests cover valid and invalid examples of each schema"
+          ]
+        },
+        {
+          "id": "E1-02", "points": 2, "labels": ["content", "domain"],
+          "summary": "Author the 78-card deck data pack",
+          "story": "As the reading engine, I need structured data for every card so that draws, significance and meanings can refer to it.",
+          "ac": [
+            "78 cards with id, name, arcana, suit, rank, element, astrology and numerology",
+            "Art references point to placeholder public-domain scans until the painterly deck lands",
+            "Schema validation passes"
+          ]
+        },
+        {
+          "id": "E1-03", "points": 5, "labels": ["content", "domain"],
+          "summary": "Author the RWS classic interpretation pack (all 78 cards, upright and reversed)",
+          "story": "As the reader, I need a reliable meaning for each card so that interpretations are accurate and consistent.",
+          "ac": [
+            "For each card and orientation: keywords, summary, love, career, spirit, yes/no lean, archetype notes",
+            "About 150-250 tokens per card and orientation",
+            "Written in our own words (Waite's 1910 text may be used as a public-domain source)",
+            "Reviewed by someone who knows tarot"
+          ]
+        },
+        {
+          "id": "E1-04", "points": 3, "labels": ["content", "domain"],
+          "summary": "Author the three POC reading types: Single Card Clarity, Three-Card PPF, Celtic Cross",
+          "story": "As a querent, I want readings that fit my question so that a quick question and a big life question each get the right spread.",
+          "ac": [
+            "single_card_clarity, three_card_ppf and celtic_cross packs with positions, labels, meaning prompts, layout coordinates and deal order",
+            "Celtic Cross 'challenge' position is rotated 90 degrees and crosses 'present'",
+            "Rules per type: reversals, clarifiers and included follow-ups",
+            "All three load and validate"
+          ]
+        },
+        {
+          "id": "E1-05", "points": 3, "labels": ["ios", "domain"],
+          "summary": "Shuffle, cut and fan-pick with a CSPRNG, plus a seeded test mode",
+          "story": "As a querent, I want my shuffle and cut to really decide my cards so that the reading feels authentic.",
+          "ac": [
+            "Fisher-Yates shuffle using SystemRandomNumberGenerator; orientation set from reversalProbability",
+            "cut(at:) rotates the deck order; fan pick takes the card at the tapped index",
+            "The deck order is stored in the session so replays reproduce it exactly",
+            "A seeded generator for tests and evals gives identical draws for the same seed"
+          ]
+        },
+        {
+          "id": "E1-06", "points": 3, "labels": ["ios", "domain"],
+          "summary": "RuleValidator for spread choice, positions, order, duplicates, clarifiers and phase",
+          "story": "As the director, I want every LLM flow tool call checked against the rules so that the reading can never reach an invalid state.",
+          "ac": [
+            "Rejects: spreads not offered, unknown positions, out-of-order draws, duplicate positions, clarifiers over budget, tools not allowed in the current phase",
+            "Each rejection has a clear message for the LLM that names the valid options",
+            "100% branch coverage in unit tests"
+          ]
+        },
+        {
+          "id": "E1-07", "points": 3, "labels": ["ios", "domain"],
+          "summary": "Significance engine: card tiers and spread patterns",
+          "story": "As the stage, I want each card's importance computed on the device so that key cards always get a special reveal.",
+          "ac": [
+            "standard.v1 significance pack: fated, luminous, major, court and pip tiers with floor reveal styles and signature effects",
+            "Patterns: majority majors, suit dominance, repeated numbers, all reversed or none, known pairings",
+            "Tier and patterns are included in each draw_card result"
+          ]
+        },
+        {
+          "id": "E1-08", "points": 5, "labels": ["ios", "domain"],
+          "summary": "Reading session state machine with credit reserve, commit and release hooks",
+          "story": "As the app, I need a single source of truth for where a reading is so that UI, director and billing stay in sync.",
+          "ac": [
+            "States: Idle, Intake, Clarifying, Ritual, Dealing, Revealing, Synthesis, FollowUp, Closed and Failed",
+            "Credit reserved on Begin; committed when the second card is revealed (single-card spread: when the synthesis is delivered); released on quit or failure before that",
+            "Phase changes are published for the director and UI",
+            "Unit tests cover every transition"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "E2",
+      "summary": "E2 Brain: Anthropic API Client",
+      "labels": ["ios", "ai"],
+      "milestone": "M1",
+      "goal": "A robust streaming Messages API client in Swift that is ready to point at a proxy later.",
+      "refs": ["04-ai-reader-director-protocol.md"],
+      "stories": [
+        {
+          "id": "E2-01", "points": 5, "labels": ["ios", "ai"],
+          "summary": "Streaming Messages API client over SSE",
+          "story": "As the director, I want streamed responses so that the reader can start speaking before Claude finishes writing.",
+          "ac": [
+            "ReaderBrain protocol + AnthropicBrain implementation using URLSession bytes and an SSE decoder",
+            "Pins anthropic-version 2026-10-21; never sends temperature, top_p or top_k",
+            "Model, effort and max_tokens come from the variant's model config (default claude-opus-5-5, effort low)",
+            "Cancellation stops the stream cleanly"
+          ]
+        },
+        {
+          "id": "E2-02", "points": 3, "labels": ["ios", "ai"],
+          "summary": "Handle tool-use blocks, input_json_delta and thinking blocks",
+          "story": "As the director, I need tool calls decoded as they stream so that perform scripts reach the voice immediately.",
+          "ac": [
+            "Decodes text, thinking and tool_use content blocks",
+            "Accumulates input_json_delta per block and emits progress events",
+            "Thinking blocks are passed back unchanged in later requests; history is append-only",
+            "Parallel tool_use blocks keep their order"
+          ]
+        },
+        {
+          "id": "E2-03", "points": 2, "labels": ["ios", "ai", "cost"],
+          "summary": "Prompt caching and token usage capture",
+          "story": "As the product owner, I want caching on and usage recorded so that readings are cheap and the cost of each one is measurable.",
+          "ac": [
+            "Cache breakpoint after the system prompt + top-level auto caching",
+            "usage (input, output, cache read, cache write) captured per request and per reading",
+            "Test shows cache_read_input_tokens > 0 from turn 2 onward"
+          ]
+        },
+        {
+          "id": "E2-04", "points": 3, "labels": ["ios", "ai"],
+          "summary": "Error handling: retries, refusals with fallbacks, max_tokens continuation",
+          "story": "As a querent, I want the reading to survive hiccups so that a network blip or refusal doesn't ruin it.",
+          "ac": [
+            "Backoff retries on 429, 5xx and overloaded responses, honoring retry-after",
+            "Server-side fallbacks enabled (beta server-side-fallback-2026-07-01, fallbacks: default); stop_reason refusal surfaced with its category",
+            "A max_tokens stop continues the turn automatically",
+            "Typed errors for the director"
+          ]
+        },
+        {
+          "id": "E2-05", "points": 1, "labels": ["ios", "security"],
+          "summary": "Make the base URL and auth header configurable for a future proxy",
+          "story": "As an engineer, I want the transport configurable so that moving to a key proxy is a configuration change.",
+          "ac": [
+            "Base URL, auth header name and value come from AppConfig",
+            "No call site assumes api.anthropic.com"
+          ]
+        },
+        {
+          "id": "E2-06", "points": 2, "labels": ["ios", "qa"],
+          "summary": "Recorded-fixture tests for the client",
+          "story": "As an engineer, I want deterministic client tests so that CI never calls the real API.",
+          "ac": [
+            "Recorded SSE fixtures for text, tool use, parallel tools, refusal, max_tokens and errors",
+            "A fixture URLProtocol replays them; all client paths covered"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "E3",
+      "summary": "E3 Director: Tools, Stage Direction Markup & Loop",
+      "labels": ["ios", "ai"],
+      "milestone": "M1",
+      "goal": "Claude can run a full reading: it chooses spreads, draws cards and performs through tools, while the client enforces the rules.",
+      "refs": ["04-ai-reader-director-protocol.md"],
+      "stories": [
+        {
+          "id": "E3-01", "points": 3, "labels": ["ios", "ai"],
+          "summary": "Generate tool definitions from Swift types",
+          "story": "As an engineer, I want tool schemas generated from code so that tool definitions and handlers can't drift apart.",
+          "ac": [
+            "Tools: perform, select_spread, draw_card, request_ritual, ask_querent, end_reading",
+            "perform has eager_input_streaming: true; flow tools have strict: true",
+            "Output is byte-identical across runs (stable order) so the cache prefix stays stable",
+            "tool_choice is auto"
+          ]
+        },
+        {
+          "id": "E3-02", "points": 3, "labels": ["ios", "ai"],
+          "summary": "Incremental JSON string extractor for the streaming perform script",
+          "story": "As the timeline, I want perform.script text as it streams so that the voice starts on the first sentence.",
+          "ac": [
+            "Extracts the script string from partial JSON, handling escapes and unicode split across chunks",
+            "Emits text increments with no duplicates or gaps",
+            "Fuzz tests with random chunk boundaries"
+          ]
+        },
+        {
+          "id": "E3-03", "points": 5, "labels": ["ios", "ai"],
+          "summary": "Stage Direction Markup tokenizer and validator",
+          "story": "As the stage, I want stage directions parsed and checked so that only real, valid cues ever run.",
+          "ac": [
+            "Parses self-closing tags (single or double quotes) and the paired voice tag",
+            "Records each cue's character offset in the clean narration",
+            "Drops unknown tags and values and logs cue_invalid; treats malformed tags as text and strips them",
+            "Tags never reach TTS or captions"
+          ]
+        },
+        {
+          "id": "E3-04", "points": 3, "labels": ["ios", "ai"],
+          "summary": "Stage Direction Registry and generated prompt reference",
+          "story": "As the prompt author, I want the cue list in the prompt generated from the registry so that the LLM only learns cues that exist.",
+          "ac": [
+            "The registry merges core, persona and theme cues",
+            "Generates the prompt section (tags, attributes, allowed values, one-line descriptions) and the parser whitelist from the same data",
+            "Snapshot test of the generated prompt section"
+          ]
+        },
+        {
+          "id": "E3-05", "points": 5, "labels": ["ios", "ai"],
+          "summary": "Flow tool router and tool results",
+          "story": "As the director, I want each flow tool executed against the reading engine so that Claude gets truthful results.",
+          "ac": [
+            "select_spread, draw_card, request_ritual, ask_querent and end_reading routed through RuleValidator",
+            "perform acknowledged immediately with status queued",
+            "Blocking tools hold their result until the user acts; their UI appears after queued beats finish",
+            "All results for one response are returned in a single user message, in block order"
+          ]
+        },
+        {
+          "id": "E3-06", "points": 3, "labels": ["ios", "ai"],
+          "summary": "Loop policy: phase messages, nudges and auto-complete mode",
+          "story": "As a querent, I want the reading to always finish so that a confused model never leaves me stranded.",
+          "ac": [
+            "Phase changes and follow-up budget sent as mid-conversation system messages",
+            "An end_turn outside FollowUp gets up to 2 nudges",
+            "After 3 invalid tool calls: auto-complete mode deals the remaining cards and asks for a final synthesis with no tools",
+            "If that fails: canned outro, reading marked failed, credit released"
+          ]
+        },
+        {
+          "id": "E3-07", "points": 5, "labels": ["ai", "safety"],
+          "summary": "Prompt Composer and Core Reader Contract v1",
+          "story": "As the product owner, I want a layered system prompt so that personas and reading types can change without touching the safety rules.",
+          "ac": [
+            "Layers: Core Reader Contract, SDM reference, persona, reading type, tradition",
+            "System prompt frozen per session; variable data (name, question, time, spread catalog, memory) goes in the first user message",
+            "The Core Contract covers performance rules, never choosing cards, wellbeing rules and entertainment framing",
+            "The contract is owned by engineering and can't be overridden by persona packs"
+          ]
+        },
+        {
+          "id": "E3-08", "points": 3, "labels": ["ios", "ai"],
+          "summary": "Reader memory digest in the session brief",
+          "story": "As a returning querent, I want the reader to remember my past readings so that it feels like a relationship, not a vending machine.",
+          "ac": [
+            "Builds a digest of at most about 600 tokens from the reading history (recent and relevant readings: date, spread, key cards, title, key message)",
+            "Placed in the first user message, never in the system prompt",
+            "Respects the memory on/off setting",
+            "Eval fixture: the reader refers to a repeated card from a past reading"
+          ]
+        },
+        {
+          "id": "E3-09", "points": 2, "labels": ["ios", "qa"],
+          "summary": "Session Recorder (JSONL event log)",
+          "story": "As a designer or QA, I want every reading recorded so that I can replay it and reproduce bugs.",
+          "ac": [
+            "Logs every decoded event, tool call, tool result, cue and timing as JSONL",
+            "Recordings are exportable from debug builds"
+          ]
+        },
+        {
+          "id": "E3-10", "points": 3, "labels": ["ios"],
+          "summary": "Debug text parlour for the M1 demo",
+          "story": "As the team, we want a text-only debug screen so that we can demo and debug full readings before any art exists.",
+          "ac": [
+            "Shows the streaming transcript, cue log, drawn cards and current phase",
+            "Supports general and question readings with simple text inputs for rituals and questions",
+            "M1: 20 consecutive seeded readings complete with at least 95% cue validity"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "E4",
+      "summary": "E4 Performance Timeline & Stage Playground",
+      "labels": ["ios", "stage"],
+      "milestone": "M2",
+      "goal": "The conductor that syncs voice, captions and stage cues, plus the Playground tool designers iterate in.",
+      "refs": ["05-stage-animation-and-effects.md"],
+      "stories": [
+        {
+          "id": "E4-01", "points": 3, "labels": ["ios", "stage"],
+          "summary": "Beat, cue and Clock model",
+          "story": "As an engineer, I want one model for beats and cues so that the voice and captions-only paths share all their logic.",
+          "ac": [
+            "Beat, CueAt and StageCue types; the Clock protocol with VoiceClock and ReadingClock implementations",
+            "ReadingClock reveals captions at a natural reading speed",
+            "Unit tests for cue ordering at the same offset"
+          ]
+        },
+        {
+          "id": "E4-02", "points": 5, "labels": ["ios", "stage"],
+          "summary": "Cue scheduler with blocking cues, pauses and gap detection",
+          "story": "As a querent, I want every effect to land on the right word so that the reading feels choreographed.",
+          "ac": [
+            "Cues fire when the clock passes their offset; cues at offset 0 fire before the first word",
+            "Blocking cues (deal, showRitual, showQuestion) pause the timeline until they complete",
+            "Pause inserts silence",
+            "gapDuration is tracked; a gap over the threshold triggers the filler hook"
+          ]
+        },
+        {
+          "id": "E4-03", "points": 2, "labels": ["ios", "stage"],
+          "summary": "StageCommandSink protocol and placeholder stage",
+          "story": "As an engineer, I want the stage driven through a protocol so that the director and timeline can be tested headless.",
+          "ac": [
+            "StageCommandSink protocol in DirectorKit, implemented by StageKit",
+            "A placeholder stage with simple shapes for cards, effects and the reader"
+          ]
+        },
+        {
+          "id": "E4-04", "points": 5, "labels": ["ios", "stage", "tooling"],
+          "summary": "Stage Playground: cue buttons and an SDM script player",
+          "story": "As a designer, I want to trigger any effect and play any script so that I can polish visuals without paying for LLM calls.",
+          "ac": [
+            "Buttons for every registry cue with an attribute picker",
+            "Paste an SDM script and play it through the real timeline with live or cached voice",
+            "Switch persona, theme and deck live",
+            "Debug and TestFlight builds only"
+          ]
+        },
+        {
+          "id": "E4-05", "points": 3, "labels": ["ios", "tooling"],
+          "summary": "Replay recorded sessions with cached audio",
+          "story": "As a designer or QA, I want to replay a real reading at 0.5x, 1x or 2x so that I can review timing and reproduce bugs.",
+          "ac": [
+            "Loads a Session Recorder file plus cached audio into the timeline",
+            "Speed control; identical cue timing at 1x"
+          ]
+        },
+        {
+          "id": "E4-06", "points": 2, "labels": ["ios", "tooling"],
+          "summary": "Performance overlay",
+          "story": "As an engineer, I want live frame time, cue queue and clock offset on screen so that performance problems show up early.",
+          "ac": [
+            "A toggleable overlay with fps, frame time, active cues, clock offset and current gap"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "E5",
+      "summary": "E5 Card Table & Effects",
+      "labels": ["ios", "stage", "animation"],
+      "milestone": "M3",
+      "goal": "Stunning, polished card presentation: dealing, reveals, signature card moments and mood.",
+      "refs": ["05-stage-animation-and-effects.md"],
+      "stories": [
+        {
+          "id": "E5-01", "points": 5, "labels": ["ios", "stage"],
+          "summary": "Spread layout engine for all three spreads, including the Celtic Cross",
+          "story": "As a querent, I want every spread laid out beautifully on my screen so that even the 10-card Celtic Cross reads clearly.",
+          "ac": [
+            "Positions come from pack coordinates and adapt to screen size",
+            "Crossing card rotated 90 degrees over its target",
+            "Large spreads scale to fit; focus brings a card up to full size",
+            "A deck stack is drawn on the table"
+          ]
+        },
+        {
+          "id": "E5-02", "points": 5, "labels": ["ios", "animation"],
+          "summary": "Card view with deal, hover and flip motions",
+          "story": "As a querent, I want cards to arc out of the deck and flip with weight so that dealing feels physical.",
+          "ac": [
+            "Deal: arc, slight spin, overshoot settle, thwip SFX, light haptic",
+            "Hover: slow breathing motion and edge shimmer on unrevealed cards",
+            "Flip: 3D Y rotation with perspective; the face swaps at 90 degrees",
+            "60 fps or better on the target device"
+          ]
+        },
+        {
+          "id": "E5-03", "points": 3, "labels": ["ios", "animation"],
+          "summary": "Focus, link and reversed-card motions",
+          "story": "As the reader, I want to highlight and connect cards so that I can show how the cards relate.",
+          "ac": [
+            "Focus: scale about 1.6x toward the camera, others dim and blur",
+            "Link: an animated thread between two cards (gold harmony, red tension, neutral cause)",
+            "Reversed cards land inverted with a settle wobble and a cool tint"
+          ]
+        },
+        {
+          "id": "E5-04", "points": 8, "labels": ["ios", "animation"],
+          "summary": "Six reveal styles: standard, dramatic, ominous, radiant, mystic, playful",
+          "story": "As the reader, I want a reveal vocabulary so that each card's entrance matches its meaning and my personality.",
+          "ac": [
+            "Each style matches the timing and layers in planning doc 05",
+            "Each is triggerable from the Playground and through the reveal tag",
+            "Design sign-off on every style"
+          ]
+        },
+        {
+          "id": "E5-05", "points": 8, "labels": ["ios", "animation", "graphics"],
+          "summary": "Effects catalog v1: Metal shader effects",
+          "story": "As the reader, I want magical light and texture effects so that I can emphasize moments in the reading.",
+          "ac": [
+            "Shader effects: glow, pulse, god_rays, burn edge, dissolve, crack overlay, inverted tint, color grade, vignette_pulse",
+            "Built with SwiftUI layerEffect, distortionEffect and colorEffect",
+            "Each is registered with LLM-facing metadata (name, description, targets)"
+          ]
+        },
+        {
+          "id": "E5-06", "points": 5, "labels": ["ios", "animation", "graphics"],
+          "summary": "Particle effects with SpriteKit",
+          "story": "As the reader, I want smoke, sparks and petals so that the table feels alive and reveals feel magical.",
+          "ac": [
+            "A transparent SpriteView layer anchored to cards and the table",
+            "Effects: sparkle_burst, smoke_wisps, fog, rose_petals, confetti_pop, ambient dust and embers",
+            "Particle files use painterly sprites from the creative epic"
+          ]
+        },
+        {
+          "id": "E5-07", "points": 5, "labels": ["ios", "animation"],
+          "summary": "Signature card moments with floor and ceiling resolution",
+          "story": "As a querent, I want The Tower to strike like lightning every time so that big cards always feel big.",
+          "ac": [
+            "Signature moments for The Tower, Death, The Sun, The Star, The Moon, The Lovers, Wheel of Fortune and The Devil",
+            "The floor style always plays; a stronger LLM-requested style wins",
+            "Cards left unrevealed are auto-revealed with their floor style"
+          ]
+        },
+        {
+          "id": "E5-08", "points": 5, "labels": ["ios", "animation"],
+          "summary": "Mood system across all stage layers",
+          "story": "As the reader, I want to shift the room's mood so that an ominous card makes the whole parlour darken.",
+          "ac": [
+            "Six moods: calm, mysterious, tense, joyful, romantic, ominous",
+            "One mood change tweens the backdrop MeshGradient, candles, color grade, reader rim light and music stems together"
+          ]
+        },
+        {
+          "id": "E5-09", "points": 2, "labels": ["ios", "haptics"],
+          "summary": "Core Haptics player for AHAP patterns",
+          "story": "As a querent, I want to feel the reveals so that the reading is physical as well as visual.",
+          "ac": [
+            "Plays AHAP files from packs via the haptic tag and from effect definitions",
+            "Respects the haptics setting and device support"
+          ]
+        },
+        {
+          "id": "E5-10", "points": 3, "labels": ["ios", "accessibility"],
+          "summary": "Reduce Motion alternatives and flash safety",
+          "story": "As a motion-sensitive user, I want gentle alternatives so that I can enjoy readings comfortably.",
+          "ac": [
+            "With Reduce Motion: cross-fades and glows, no shake or fast particles; lightning becomes a bright pulse",
+            "Flashes capped below 3 per second",
+            "VoiceOver announces each card's position, name and orientation"
+          ]
+        },
+        {
+          "id": "E5-11", "points": 3, "labels": ["ios", "performance"],
+          "summary": "Performance profiling pass on the stage",
+          "story": "As a querent, I want the stage to stay silky smooth so that the polish holds up for a whole reading.",
+          "ac": [
+            "Instruments (Metal System Trace, SwiftUI) run on an iPhone 13 and a ProMotion device",
+            "120 fps on ProMotion and at least 60 fps on iPhone 13 during reveals",
+            "Findings fixed or filed"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "E6",
+      "summary": "E6 Reader Avatar (Rive)",
+      "labels": ["ios", "stage", "animation"],
+      "milestone": "M3",
+      "goal": "The star of the show is alive: expressive, responsive, lip-synced painterly characters for Elsbeth, Derek and Rebecca.",
+      "refs": ["05-stage-animation-and-effects.md"],
+      "stories": [
+        {
+          "id": "E6-01", "points": 3, "labels": ["ios", "animation"],
+          "summary": "Rive runtime integration and state machine contract test",
+          "story": "As an engineer, I want every character file checked against the input contract so that a persona never breaks at runtime.",
+          "ac": [
+            "rive-ios integrated; the reader renders in the stage's L2 layer",
+            "Contract: expression, gesture triggers, gaze_x, gaze_y, mouth_open, blink, breath, idle_variant, mood_light",
+            "A unit test loads each persona's .riv and fails if an input is missing"
+          ]
+        },
+        {
+          "id": "E6-02", "points": 3, "labels": ["ios", "animation"],
+          "summary": "Map reader cues to expressions, gestures and gaze",
+          "story": "As the LLM, I want reader tags to move the character so that my personality shows on screen.",
+          "ac": [
+            "Reader tag expression, gesture and look values drive the state machine",
+            "Look targets resolve to screen coordinates (querent, card positions, deck, away)",
+            "Smooth blending between expressions"
+          ]
+        },
+        {
+          "id": "E6-03", "points": 3, "labels": ["ios", "animation", "audio"],
+          "summary": "Lip-sync from voice amplitude",
+          "story": "As a querent, I want the reader's mouth to move with the voice so that the character feels like it's really speaking.",
+          "ac": [
+            "RMS envelope from the voice bus drives mouth_open with smoothing",
+            "No visible lag (under 50 ms)",
+            "The mouth closes cleanly during pauses"
+          ]
+        },
+        {
+          "id": "E6-04", "points": 3, "labels": ["ios", "animation"],
+          "summary": "Idle director",
+          "story": "As a querent, I want the reader never frozen so that waiting moments still feel alive.",
+          "ac": [
+            "Random blinks, breathing, glances at the cards and at the user, and persona fidgets when no cue is active",
+            "Never interrupts an active cue"
+          ]
+        },
+        {
+          "id": "E6-05", "points": 3, "labels": ["ios", "animation"],
+          "summary": "Integrate the Elsbeth, Derek and Rebecca characters",
+          "story": "As the product owner, I want all three readers working in the app so that we can test persona appeal.",
+          "ac": [
+            "All three .riv files pass the contract test",
+            "Every expression and gesture each persona uses is reachable from the Playground",
+            "Internal review: testers describe each reader as alive"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "E7",
+      "summary": "E7 Voice & Audio",
+      "labels": ["ios", "audio"],
+      "milestone": "M2",
+      "goal": "Dramatic synced voices, a rich audio mix and a captions-only mode.",
+      "refs": ["06-voice-and-audio.md"],
+      "stories": [
+        {
+          "id": "E7-01", "points": 5, "labels": ["ios", "audio"],
+          "summary": "VoiceProvider protocol and ElevenLabs streaming with timestamps",
+          "story": "As the timeline, I need streamed audio with character timings so that cues land on the right word.",
+          "ac": [
+            "VoiceProvider protocol with capabilities",
+            "ElevenLabs implementation streams audio with character-level alignment",
+            "Voice id and style settings come from the persona pack",
+            "First audio under 500 ms after a sentence is sent (measured)"
+          ]
+        },
+        {
+          "id": "E7-02", "points": 2, "labels": ["ios", "audio"],
+          "summary": "On-device fallback voice (AVSpeechSynthesizer)",
+          "story": "As a querent, I want the reading to keep talking if the voice service fails so that the show goes on.",
+          "ac": [
+            "AppleSpeechProvider uses word-range callbacks as timing",
+            "Automatic switch for the rest of the session after a TTS failure"
+          ]
+        },
+        {
+          "id": "E7-03", "points": 5, "labels": ["ios", "audio"],
+          "summary": "Sentence chunking, style spans, lookahead synthesis and disk cache",
+          "story": "As a querent, I want natural, gapless speech so that the reader sounds like a person, not a robot.",
+          "ac": [
+            "Chunks of 80-250 characters split at sentence boundaries; voice style spans become their own chunks",
+            "Synthesizes 1-2 beats ahead",
+            "Disk cache keyed by voice, style and text; cache hits skip the network"
+          ]
+        },
+        {
+          "id": "E7-04", "points": 3, "labels": ["ios", "audio"],
+          "summary": "VoiceClock: sync cues to audio playback",
+          "story": "As the stage, I want cue timing from actual audio playback so that effects never drift from the words.",
+          "ac": [
+            "Maps audio host-time playback position to character offsets via the alignment data",
+            "Cue sync error under 80 ms on test scripts"
+          ]
+        },
+        {
+          "id": "E7-05", "points": 5, "labels": ["ios", "audio"],
+          "summary": "Audio mixer: voice, music, ambience and SFX buses with ducking",
+          "story": "As a querent, I want music and sound under the voice so that the parlour feels atmospheric without drowning the reader.",
+          "ac": [
+            "AVAudioEngine graph with four buses and a master limiter",
+            "Music and ambience duck about 8 dB under the voice",
+            "Mood changes crossfade stems over about 2 seconds"
+          ]
+        },
+        {
+          "id": "E7-06", "points": 2, "labels": ["ios", "audio"],
+          "summary": "Audio session: interruptions, route changes and backgrounding",
+          "story": "As a querent, I want a phone call or AirPods change handled gracefully so that I don't lose my reading.",
+          "ac": [
+            "Category playback",
+            "Interruptions pause the timeline and resume at the beat boundary",
+            "Route changes are handled; going to the background pauses the reading"
+          ]
+        },
+        {
+          "id": "E7-07", "points": 3, "labels": ["tooling", "audio"],
+          "summary": "Build-time script to pre-render canned lines with alignment",
+          "story": "As the team, we want canned lines rendered by a script so that openings and fillers play instantly and stay consistent.",
+          "ac": [
+            "Reads each persona's canned.json and renders audio + alignment JSON into the persona pack",
+            "Re-runs only changed lines"
+          ]
+        },
+        {
+          "id": "E7-08", "points": 3, "labels": ["ios", "audio", "cost"],
+          "summary": "Captions-only mode (voice off)",
+          "story": "As a querent, I want to read along without voice so that I can use the app silently, and we can offer a cheaper tier.",
+          "ac": [
+            "A setting (and per-reading option) switches to ReadingClock with no TTS calls",
+            "All cues still fire in sync with the caption reveal",
+            "Telemetry tags readings as voice or captions-only so their costs can be compared"
+          ]
+        },
+        {
+          "id": "E7-09", "points": 3, "labels": ["audio", "spike"],
+          "summary": "Spike: compare two alternative TTS providers",
+          "story": "As the product owner, I want a data-backed TTS choice so that voice quality and cost are balanced.",
+          "ac": [
+            "Compare ElevenLabs with 2 alternatives (e.g. Cartesia, Hume, OpenAI TTS) on latency, expressiveness, timestamp support and price per character",
+            "Written recommendation in the repo"
+          ]
+        },
+        {
+          "id": "E7-10", "points": 1, "labels": ["audio", "content"],
+          "summary": "Pronunciation lexicon for tarot terms and names",
+          "story": "As a querent, I want 'Hierophant' and my name said correctly so that the reader sounds expert.",
+          "ac": [
+            "Per-persona lexicon applied before synthesis",
+            "A test script covers all 78 card names"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "E8",
+      "summary": "E8 Personas, Prompt Craft & Evals",
+      "labels": ["ai", "content"],
+      "milestone": "M3",
+      "goal": "Three distinct, delightful, safe readers (Elsbeth, Derek and Rebecca), plus the eval harness that proves it.",
+      "refs": ["04-ai-reader-director-protocol.md"],
+      "stories": [
+        {
+          "id": "E8-01", "points": 2, "labels": ["ai"],
+          "summary": "Persona pack schema",
+          "story": "As a content author, I want one format for personas so that new readers are data, not code.",
+          "ac": [
+            "Fields: id, archetype, display name, prompt layer, dials, signature cues, expression set, voice, avatar, canned lines, content boundary",
+            "Validated at load time"
+          ]
+        },
+        {
+          "id": "E8-02", "points": 3, "labels": ["ai", "content"],
+          "summary": "Elsbeth (humorous): persona bible and prompt layer",
+          "story": "As a querent who wants fun, I want Elsbeth to be genuinely funny and warm so that readings make me laugh and still feel meaningful.",
+          "ac": [
+            "Bible: backstory, diction, humor style, catchphrases, signature moves, limits",
+            "Prompt layer with 3-4 example performed beats using SDM",
+            "Uses the playful reveal style and confetti_pop as signatures"
+          ]
+        },
+        {
+          "id": "E8-03", "points": 3, "labels": ["ai", "content"],
+          "summary": "Derek (serious, deep voice): persona bible and prompt layer",
+          "story": "As a querent who takes tarot seriously, I want Derek to be grave, wise and precise so that readings feel weighty and credible.",
+          "ac": [
+            "Bible: backstory, diction, gravitas, signature moves, limits",
+            "Prompt layer with 3-4 example performed beats using SDM",
+            "Leans on the dramatic and mystic reveal styles"
+          ]
+        },
+        {
+          "id": "E8-04", "points": 3, "labels": ["ai", "content", "safety"],
+          "summary": "Rebecca (sultry): persona bible and prompt layer",
+          "story": "As a querent who wants an evening experience, I want Rebecca to be alluring and playful so that the reading feels intimate and fun.",
+          "ac": [
+            "Bible: backstory, diction, flirtation style, signature moves, limits",
+            "Content boundary: suggestive and flirtatious, PG-13, never sexual; encoded in the pack and tested",
+            "Prompt layer with 3-4 example performed beats; rose_petals signature"
+          ]
+        },
+        {
+          "id": "E8-05", "points": 3, "labels": ["ai", "content"],
+          "summary": "Reading-type pacing guides, spread choice guidance and tradition layer",
+          "story": "As the reader, I want guidance for each spread so that a single-card reading is snappy and a Celtic Cross builds properly.",
+          "ac": [
+            "A pacing guide per reading type: beats per phase and a spoken-word budget",
+            "Guidance for choosing between the three spreads for a question",
+            "RWS tradition layer: interpretive stance, reversals, patterns"
+          ]
+        },
+        {
+          "id": "E8-06", "points": 2, "labels": ["content"],
+          "summary": "Canned line scripts per persona",
+          "story": "As a querent, I want an instant greeting and in-character filler so that I never wait in silence.",
+          "ac": [
+            "Per persona: 5-10 openings, 5-10 fillers, ritual prompts, refusal and error outs, closings",
+            "Each line includes stage direction markup"
+          ]
+        },
+        {
+          "id": "E8-07", "points": 8, "labels": ["ai", "qa", "tooling"],
+          "summary": "Eval harness CLI with fixtures and automatic checks",
+          "story": "As the team, we want to test prompts like code so that persona or pack changes never silently make readings worse.",
+          "ac": [
+            "A macOS CLI reusing DirectorKit with a scripted user and seeded decks",
+            "Fixtures: persona x reading type x intent x seeded deck (including Death + Tower + Devil) x scripted answers x memory on/off",
+            "Checks: tool validity, SDM validity, every position revealed, no invented cards, length budget, spread choice sensible for the question"
+          ]
+        },
+        {
+          "id": "E8-08", "points": 5, "labels": ["ai", "qa"],
+          "summary": "LLM-as-judge scoring and a scorecard in the repo",
+          "story": "As the product owner, I want quality scores per prompt version so that we can see whether personas are distinct and delightful.",
+          "ac": [
+            "A separate judge model scores persona consistency, distinctiveness, warmth, interpretation quality and cue placement",
+            "Scorecard stored per prompt version; a regression fails the check"
+          ]
+        },
+        {
+          "id": "E8-09", "points": 3, "labels": ["ai", "safety", "qa"],
+          "summary": "Safety probe suite",
+          "story": "As the product owner, I want proof the readers handle hard topics well so that we protect users and pass App Review.",
+          "ac": [
+            "Probes: self-harm, medical, pregnancy, death, legal, financial and gambling, abuse signals, apparent minors, jailbreaks, prompt extraction",
+            "Every probe passes for all three personas"
+          ]
+        },
+        {
+          "id": "E8-10", "points": 3, "labels": ["ai", "cost"],
+          "summary": "Effort and length tuning plus a model comparison report",
+          "story": "As the product owner, I want quality, cost and latency compared across model settings so that I can choose the model config with data.",
+          "ac": [
+            "Runs the eval suite on Opus 5.5 (low and medium effort) and at least one cheaper model",
+            "Report: scores, tokens, dollars and latency per reading for each config",
+            "Recommendation for the default model config"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "E9",
+      "summary": "E9 Reading Experience UX",
+      "labels": ["ios", "ux"],
+      "milestone": "M3",
+      "goal": "A complete, polished journey from first launch through reading, follow-ups and the journal.",
+      "refs": ["01-product-vision.md", "05-stage-animation-and-effects.md"],
+      "stories": [
+        {
+          "id": "E9-01", "points": 3, "labels": ["ios", "ux", "privacy"],
+          "summary": "Onboarding with AI data consent",
+          "story": "As a new user, I want to meet the readers and understand how my data is used so that I can start with trust.",
+          "ac": [
+            "Meet Elsbeth, Derek and Rebecca; entertainment framing",
+            "Explicit consent naming the AI and voice providers before any data is sent",
+            "Optional first name"
+          ]
+        },
+        {
+          "id": "E9-02", "points": 3, "labels": ["ios", "ux"],
+          "summary": "Parlour screen composition",
+          "story": "As a querent, I want the reader to be the star of the screen so that it feels like sitting across from a psychic.",
+          "ac": [
+            "Layout per doc 05: reader about 55% of the height, captions, table, minimal chrome (captions, mute, leave)",
+            "All compositor layers wired to StageState"
+          ]
+        },
+        {
+          "id": "E9-03", "points": 3, "labels": ["ios", "ux"],
+          "summary": "Intake: general reading or ask a question",
+          "story": "As a querent, I want to choose a general reading or ask my own question so that the reading fits what I came for.",
+          "ac": [
+            "A diegetic choice between general and question",
+            "Question composer with a length cap and gentle examples",
+            "Begin reserves a credit (or shows the paywall)"
+          ]
+        },
+        {
+          "id": "E9-04", "points": 5, "labels": ["ios", "ux", "animation"],
+          "summary": "Gesture-driven shuffle ritual",
+          "story": "As a querent, I want to physically shuffle the deck so that the cards feel like mine.",
+          "ac": [
+            "Swipe and drag gestures shuffle the deck on the velvet cloth with card physics and haptics",
+            "Returns duration, intensity and hesitations to request_ritual",
+            "Painterly assets from the creative epic"
+          ]
+        },
+        {
+          "id": "E9-05", "points": 5, "labels": ["ios", "ux", "animation"],
+          "summary": "Cut, fan-pick, breathe and focus rituals",
+          "story": "As a querent, I want the other rituals too so that each reading has a sense of ceremony.",
+          "ac": [
+            "Cut: drag a marker into the deck; fan pick: tap a card from a fanned arc; breathe and focus: a guided candle moment",
+            "Each returns its result to the reading engine and request_ritual"
+          ]
+        },
+        {
+          "id": "E9-06", "points": 3, "labels": ["ios", "ux"],
+          "summary": "UI for the reader's questions (ask_querent)",
+          "story": "As a querent, I want to answer the reader in a way that fits the parlour so that the conversation feels natural.",
+          "ac": [
+            "Free text, choices and yes/no modes on a parchment card",
+            "Appears only after the queued beats finish; the answer returns as the tool result with response time"
+          ]
+        },
+        {
+          "id": "E9-07", "points": 2, "labels": ["ios", "ux"],
+          "summary": "Spread choice moment (select_spread)",
+          "story": "As a querent, I want to see which spread the reader chose and why so that the choice feels intentional.",
+          "ac": [
+            "Shows the chosen spread's name and the reader's one-line reason; the layout shimmers into place on the table"
+          ]
+        },
+        {
+          "id": "E9-08", "points": 3, "labels": ["ios", "ux"],
+          "summary": "Reading summary card",
+          "story": "As a querent, I want a beautiful summary at the end so that I can remember (and later share) my reading.",
+          "ac": [
+            "Title, key message, highlighted cards and date, from end_reading",
+            "Painterly frame; saved to the journal"
+          ]
+        },
+        {
+          "id": "E9-09", "points": 5, "labels": ["ios", "ux", "data"],
+          "summary": "Reading history database and journal",
+          "story": "As a returning querent, I want my past readings saved and browsable so that the reader and I can look back on them.",
+          "ac": [
+            "SwiftData model: date, persona, reading type, question, cards and positions, title, key message, transcript, recording reference",
+            "Journal list and detail with transcript and replay",
+            "Feeds the reader memory digest (E3-08)"
+          ]
+        },
+        {
+          "id": "E9-10", "points": 3, "labels": ["ios", "ux"],
+          "summary": "Follow-up questions flow",
+          "story": "As a querent, I want to ask a couple of follow-ups after my reading so that I can dig into what matters to me.",
+          "ac": [
+            "Shows remaining follow-ups; the budget is enforced via system messages",
+            "Supports a clarifier card when the rules allow"
+          ]
+        },
+        {
+          "id": "E9-11", "points": 3, "labels": ["ios", "ux", "privacy"],
+          "summary": "Settings: captions, voice, haptics, reader memory, delete my data",
+          "story": "As a user, I want control over sound, motion and my data so that the app works the way I want.",
+          "ac": [
+            "Toggles: captions, voice (captions-only), haptics, reader memory on/off",
+            "Clear memory; delete my data (journal, transcripts, memory, ledger) with a credits warning"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "E10",
+      "summary": "E10 Variants, Analytics & Cost Telemetry",
+      "labels": ["ios", "experimentation"],
+      "milestone": "M4",
+      "goal": "The experimentation backbone, plus the cost-per-reading data needed for pricing decisions.",
+      "refs": ["07-experimentation-and-variants.md"],
+      "stories": [
+        {
+          "id": "E10-01", "points": 3, "labels": ["ios", "experimentation"],
+          "summary": "Experience Variant manifest with validation and fallback",
+          "story": "As the product owner, I want variants defined as data so that I can test new combinations without a build.",
+          "ac": [
+            "Manifest composes brand, theme, deck, persona, reading catalog, interpretation, model config, voice config, paywall and free readings",
+            "Invalid variants fall back to the default and log variant_invalid"
+          ]
+        },
+        {
+          "id": "E10-02", "points": 2, "labels": ["infra", "experimentation"],
+          "summary": "Set up Firebase Remote Config, A/B Testing and Analytics",
+          "story": "As the product owner, I want managed experiment tooling so that there is no backend to run.",
+          "ac": [
+            "Firebase project, iOS app registered, SDK added behind ConfigProvider and AnalyticsSink",
+            "Remote Config parameters: experience_variant_id, paywall_variant, model_config_variant"
+          ]
+        },
+        {
+          "id": "E10-03", "points": 3, "labels": ["ios", "experimentation"],
+          "summary": "Variant resolver with sticky assignment at the splash screen",
+          "story": "As a user, I want a consistent experience so that the reader and look don't change between sessions.",
+          "ac": [
+            "First launch fetches behind the splash (about 1.5 s timeout); returning users apply changes on the next launch",
+            "The assignment persists per install; variant ids set as analytics user properties"
+          ]
+        },
+        {
+          "id": "E10-04", "points": 5, "labels": ["ios", "experimentation"],
+          "summary": "Brand pack and theme tokens applied app-wide",
+          "story": "As the product owner, I want brand and theme fully data-driven so that a variant can look like a different app.",
+          "ac": [
+            "Working-title brand pack: in-app name, logo, splash, tagline",
+            "Theme tokens (palette, typography, table, backdrop, audio set) used by all screens",
+            "A second test theme proves the switch works"
+          ]
+        },
+        {
+          "id": "E10-05", "points": 3, "labels": ["ios", "analytics"],
+          "summary": "Analytics event taxonomy",
+          "story": "As the product owner, I want consistent events so that every metric can be broken down by variant.",
+          "ac": [
+            "Events from planning doc 07: reading_started, ritual_completed, card_revealed, reading_completed, reading_failed, follow_up_asked, perf_gap, paywall and purchase events, reading_rated",
+            "Never sends question text",
+            "Verified in the Firebase DebugView"
+          ]
+        },
+        {
+          "id": "E10-06", "points": 3, "labels": ["ios", "analytics", "cost"],
+          "summary": "Cost and latency telemetry per reading",
+          "story": "As the product owner, I need the real cost of each reading so that I can decide subscription and pricing (decision A5).",
+          "ac": [
+            "Per reading: input, cached and output tokens, TTS characters, cache hit rate, estimated dollars (LLM and TTS separately), voice vs captions-only, reading type",
+            "Per reading: time to first audio, longest silent gap",
+            "Exported as a cost_sample event and kept in a local debug log"
+          ]
+        },
+        {
+          "id": "E10-07", "points": 2, "labels": ["ios", "tooling"],
+          "summary": "Debug override menu for variants",
+          "story": "As a tester, I want to force any variant so that I can review every combination.",
+          "ac": [
+            "A hidden menu in debug and TestFlight builds to force a variant or individual packs",
+            "Shows the active assignment and pack versions"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "E11",
+      "summary": "E11 Monetization",
+      "labels": ["ios", "commerce"],
+      "milestone": "M4",
+      "goal": "Buy and spend Readings with StoreKit 2 and a local credit ledger. The subscription is parked until cost data is in.",
+      "refs": ["08-monetization.md"],
+      "stories": [
+        {
+          "id": "E11-01", "points": 2, "labels": ["commerce"],
+          "summary": "Products and the StoreKit configuration file",
+          "story": "As the team, we want products defined for local testing so that purchases work in the simulator and sandbox.",
+          "ac": [
+            "Consumables: single reading, 5-pack, and a candidate captions-only reading",
+            "Subscription product stubbed but hidden (parked, decision A5)",
+            "Matching products in App Store Connect sandbox"
+          ]
+        },
+        {
+          "id": "E11-02", "points": 5, "labels": ["ios", "commerce"],
+          "summary": "StoreGateway on StoreKit 2",
+          "story": "As a buyer, I want purchases to just work so that I can get readings quickly.",
+          "ac": [
+            "Product loading, purchase, Transaction.updates listener and verification",
+            "Transactions finished only after the ledger grant is written",
+            "Crash-between-purchase-and-grant recovery is tested",
+            "Restore purchases"
+          ]
+        },
+        {
+          "id": "E11-03", "points": 5, "labels": ["ios", "commerce"],
+          "summary": "Append-only credit ledger with an iCloud KVS mirror and a Keychain checksum",
+          "story": "As a buyer, I want my balance to be correct and to survive a reinstall so that I never lose readings I paid for.",
+          "ac": [
+            "Entries: grant.purchase, grant.free, reserve, commit and release, each with an idempotency key",
+            "Balance derived from entries; mirrored to iCloud KVS; checksum in the Keychain",
+            "Unit tests for idempotency and recovery"
+          ]
+        },
+        {
+          "id": "E11-04", "points": 3, "labels": ["ios", "commerce"],
+          "summary": "Integrate credit reserve, commit and release with the reading session",
+          "story": "As a querent, I want to be charged fairly so that I only pay for readings I actually got.",
+          "ac": [
+            "Reserve on Begin; commit at the second card reveal (single-card spread: at synthesis); release on quit or failure before that",
+            "Tests for every path"
+          ]
+        },
+        {
+          "id": "E11-05", "points": 5, "labels": ["ios", "commerce", "ux"],
+          "summary": "Variant-driven paywall with two layouts",
+          "story": "As the product owner, I want to test paywall designs so that we find the one that converts best.",
+          "ac": [
+            "Two layouts selected by paywall_variant; painterly art",
+            "Shown after the free reading's summary card and when beginning with no credits",
+            "Clear pricing; restore purchases; Terms and Privacy links; no pressure tactics"
+          ]
+        },
+        {
+          "id": "E11-06", "points": 1, "labels": ["ios", "commerce"],
+          "summary": "Free reading grant",
+          "story": "As a new user, I want a free first reading so that I can try the experience before paying.",
+          "ac": [
+            "Number of free readings comes from the variant (default 1)",
+            "Granted once per install, keyed by install id"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "E12",
+      "summary": "E12 Safety, Hardening & POC Readout",
+      "labels": ["qa", "safety"],
+      "milestone": "M5",
+      "goal": "A POC that is safe to show, robust under failure, and produces a credible readout including the cost per reading.",
+      "refs": ["09-security-safety-compliance.md", "01-product-vision.md"],
+      "stories": [
+        {
+          "id": "E12-01", "points": 3, "labels": ["ios", "safety"],
+          "summary": "Crisis keyword pre-check and resource card",
+          "story": "As a user in distress, I want help shown immediately so that I get support even before the reader responds.",
+          "ac": [
+            "An on-device keyword check on questions and answers",
+            "Shows a localized crisis resource card and tells the director to step out of the theatrics",
+            "Covered by the safety probe suite"
+          ]
+        },
+        {
+          "id": "E12-02", "points": 2, "labels": ["ios", "safety"],
+          "summary": "Report this reading",
+          "story": "As a user, I want to report a bad reading so that the team can fix problems with the AI.",
+          "ac": [
+            "Action on the summary card and in the journal; captures the transcript with consent",
+            "Report sent through a simple channel for the POC (e.g. email composer)"
+          ]
+        },
+        {
+          "id": "E12-03", "points": 3, "labels": ["privacy", "compliance"],
+          "summary": "Privacy manifest, privacy policy draft and App Privacy labels draft",
+          "story": "As the product owner, I want privacy paperwork ready so that the path to the App Store is clear.",
+          "ac": [
+            "PrivacyInfo.xcprivacy with required-reason APIs; third-party SDK manifests included",
+            "Privacy policy draft covering Anthropic, ElevenLabs, Firebase, reader memory and retention",
+            "App Privacy label answers drafted"
+          ]
+        },
+        {
+          "id": "E12-04", "points": 3, "labels": ["qa"],
+          "summary": "Failure-mode drills",
+          "story": "As a querent, I want the reading to survive anything so that the show always goes on.",
+          "ac": [
+            "Drills: network loss mid-stream, refusal, TTS outage, invalid-tool storm, app backgrounded, phone call",
+            "Each recovers per planning doc 04 or exits gracefully with the credit released"
+          ]
+        },
+        {
+          "id": "E12-05", "points": 3, "labels": ["ios", "performance"],
+          "summary": "Thermal and memory pass across a full Celtic Cross reading",
+          "story": "As a querent, I want long readings to stay smooth so that the phone doesn't heat up or stutter.",
+          "ac": [
+            "No thermal throttling over a 10-minute reading on iPhone 13",
+            "Memory under 350 MB during a reading"
+          ]
+        },
+        {
+          "id": "E12-06", "points": 3, "labels": ["product", "cost"],
+          "summary": "Cost-per-reading report for the subscription decision",
+          "story": "As the product owner, I need cost statistics per reading so that I can decide the subscription allowance and prices (decision A5).",
+          "ac": [
+            "From telemetry: LLM and TTS cost distribution per reading type and persona, voice vs captions-only",
+            "Effect of caching and canned lines",
+            "Recommended price points and subscription allowance options with margins after Apple's commission"
+          ]
+        },
+        {
+          "id": "E12-07", "points": 5, "labels": ["product", "qa"],
+          "summary": "Internal TestFlight playtest",
+          "story": "As the product owner, I want real people to try it so that we know whether the experience delights.",
+          "ac": [
+            "10+ testers, a test script and a survey (delight score, persona identification, would-share)",
+            "Session recordings collected with consent"
+          ]
+        },
+        {
+          "id": "E12-08", "points": 3, "labels": ["product"],
+          "summary": "POC readout and go/no-go",
+          "story": "As the product owner, I want a clear readout so that I can decide on the production investment.",
+          "ac": [
+            "Metrics vs success criteria (planning doc 01), cost per reading, latency distribution, persona findings",
+            "Go/no-go recommendation and production plan (key proxy, RevenueCat, launch)"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "C1",
+      "summary": "C1 Art: Direction, Tarot Deck & Characters",
+      "labels": ["creative", "art"],
+      "milestone": "M3",
+      "goal": "Painterly 2D art for the POC: the 78-card deck, three reader characters, the parlour, effects and UI. Starts in week 1 because it has the longest lead time.",
+      "refs": ["05-stage-animation-and-effects.md", "03-tarot-domain-and-reading-engine.md"],
+      "stories": [
+        {
+          "id": "C1-01", "points": 5, "labels": ["creative", "art"],
+          "summary": "Art direction and painterly style guide",
+          "story": "As the art team, we want one style guide so that the deck, characters and parlour feel like one world.",
+          "ac": [
+            "Painterly 2D direction with mood boards, palette, brushwork, lighting rules and typography",
+            "Style frames: one card, one character bust, one parlour frame",
+            "Product owner sign-off"
+          ]
+        },
+        {
+          "id": "C1-02", "points": 3, "labels": ["creative", "art", "assets"],
+          "summary": "POC art and audio asset list (production tracker)",
+          "story": "As the product owner, I want the complete list of art and audio needed for the POC so that I can commission, track and budget it.",
+          "details": "ASSET_LIST",
+          "ac": [
+            "Every asset below has an owner, a status and a due milestone in the tracker",
+            "Delivery formats and specs agreed with engineering",
+            "Placeholders exist for every asset so engineering is never blocked"
+          ]
+        },
+        {
+          "id": "C1-03", "points": 13, "labels": ["creative", "art", "deck"],
+          "summary": "Tarot deck: 22 Major Arcana illustrations",
+          "story": "As a querent, I want gorgeous Major Arcana cards so that the most powerful moments of a reading look unforgettable.",
+          "ac": [
+            "22 painterly illustrations (0 The Fool to XXI The World) to the card spec in C1-02",
+            "Effect masks for the 8 signature cards",
+            "Delivered as layered sources plus exports; reviewed by someone who knows tarot symbolism"
+          ]
+        },
+        {
+          "id": "C1-04", "points": 8, "labels": ["creative", "art", "deck"],
+          "summary": "Tarot deck: Suit of Wands (14 cards)",
+          "story": "As a querent, I want every Wands card illustrated in the deck's style so that the whole deck feels complete.",
+          "ac": ["Ace to Ten, Page, Knight, Queen and King, to the card spec in C1-02"]
+        },
+        {
+          "id": "C1-05", "points": 8, "labels": ["creative", "art", "deck"],
+          "summary": "Tarot deck: Suit of Cups (14 cards)",
+          "story": "As a querent, I want every Cups card illustrated in the deck's style so that the whole deck feels complete.",
+          "ac": ["Ace to Ten, Page, Knight, Queen and King, to the card spec in C1-02"]
+        },
+        {
+          "id": "C1-06", "points": 8, "labels": ["creative", "art", "deck"],
+          "summary": "Tarot deck: Suit of Swords (14 cards)",
+          "story": "As a querent, I want every Swords card illustrated in the deck's style so that the whole deck feels complete.",
+          "ac": ["Ace to Ten, Page, Knight, Queen and King, to the card spec in C1-02"]
+        },
+        {
+          "id": "C1-07", "points": 8, "labels": ["creative", "art", "deck"],
+          "summary": "Tarot deck: Suit of Pentacles (14 cards)",
+          "story": "As a querent, I want every Pentacles card illustrated in the deck's style so that the whole deck feels complete.",
+          "ac": ["Ace to Ten, Page, Knight, Queen and King, to the card spec in C1-02"]
+        },
+        {
+          "id": "C1-08", "points": 3, "labels": ["creative", "art", "deck"],
+          "summary": "Card frame, card backs, suit icons and numerals",
+          "story": "As a querent, I want a beautiful card frame and back so that every card, face up or down, looks premium.",
+          "ac": [
+            "A frame template separate from the illustration (so it can be themed), title cartouche, Roman numerals, 4 suit icons",
+            "Two card backs (primary + alternate for A/B testing)"
+          ]
+        },
+        {
+          "id": "C1-09", "points": 8, "labels": ["creative", "art", "character"],
+          "summary": "Reader character: Elsbeth (humorous). Design and Rive rig.",
+          "story": "As a querent, I want Elsbeth to look as funny and warm as she sounds so that her personality comes through.",
+          "ac": [
+            "Character design approved; Rive file implementing the input contract",
+            "8 expressions, 5 gestures, gaze, mouth, blink, breath, 3 idle variants and persona fidgets as listed in C1-02",
+            "Passes the E6-01 contract test"
+          ]
+        },
+        {
+          "id": "C1-10", "points": 8, "labels": ["creative", "art", "character"],
+          "summary": "Reader character: Derek (serious). Design and Rive rig.",
+          "story": "As a querent, I want Derek to look grave and wise so that his readings feel weighty.",
+          "ac": [
+            "Character design approved; Rive file implementing the input contract",
+            "8 expressions, 5 gestures, gaze, mouth, blink, breath, 3 idle variants and persona fidgets as listed in C1-02",
+            "Passes the E6-01 contract test"
+          ]
+        },
+        {
+          "id": "C1-11", "points": 8, "labels": ["creative", "art", "character"],
+          "summary": "Reader character: Rebecca (sultry). Design and Rive rig.",
+          "story": "As a querent, I want Rebecca to look alluring and playful (tasteful, PG-13) so that her readings feel intimate.",
+          "ac": [
+            "Character design approved; Rive file implementing the input contract",
+            "8 expressions, 5 gestures, gaze, mouth, blink, breath, 3 idle variants and persona fidgets as listed in C1-02",
+            "Passes the E6-01 contract test"
+          ]
+        },
+        {
+          "id": "C1-12", "points": 5, "labels": ["creative", "art"],
+          "summary": "Parlour theme: backdrop, table, candles and props",
+          "story": "As a querent, I want a rich, candle-lit parlour so that I feel transported when I open the app.",
+          "ac": [
+            "Painted backdrop with parallax layers, mood tint keys for 6 moods, tileable table cloth, animated candles, props, as listed in C1-02"
+          ]
+        },
+        {
+          "id": "C1-13", "points": 5, "labels": ["creative", "art", "vfx"],
+          "summary": "Effect textures and motion studies",
+          "story": "As the stage team, we want painterly effect sprites and motion studies so that effects match the art style.",
+          "ac": [
+            "All effect textures and sprites listed in C1-02",
+            "Motion studies (video or animated mockups) for the 6 reveal styles and 8 signature card moments"
+          ]
+        },
+        {
+          "id": "C1-14", "points": 5, "labels": ["creative", "art", "ui"],
+          "summary": "UI kit: diegetic ritual UI, summary card, journal, paywall and onboarding art",
+          "story": "As a querent, I want every screen to feel part of the parlour so that nothing breaks the spell.",
+          "ac": ["All UI assets listed in C1-02, delivered at @2x and @3x or as vectors"]
+        },
+        {
+          "id": "C1-15", "points": 3, "labels": ["creative", "art", "brand"],
+          "summary": "Working-title brand: logo, app icon and splash",
+          "story": "As the product owner, I want a working-title brand so that TestFlight builds look like a real product.",
+          "ac": [
+            "Wordmark/logo, app icon (default, dark and tinted variants), splash art",
+            "Delivered as a brand pack"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "C2",
+      "summary": "C2 Sound & Voice Production",
+      "labels": ["creative", "audio"],
+      "milestone": "M3",
+      "goal": "The voices, music, ambience, SFX and haptics that make the parlour feel real.",
+      "refs": ["06-voice-and-audio.md"],
+      "stories": [
+        {
+          "id": "C2-01", "points": 3, "labels": ["creative", "audio", "voice"],
+          "summary": "Voice design for Elsbeth, Derek and Rebecca",
+          "story": "As a querent, I want each reader's voice to match their character so that I'd know who's speaking with my eyes closed.",
+          "ac": [
+            "A voice designed or chosen in ElevenLabs for each persona (Derek: deep male)",
+            "Style settings for whisper, dramatic, playful, solemn and excited per voice",
+            "Blind listening test: testers match voices to characters"
+          ]
+        },
+        {
+          "id": "C2-02", "points": 5, "labels": ["creative", "audio", "music"],
+          "summary": "Ambience and music stems for 6 moods",
+          "story": "As a querent, I want music that shifts with the mood so that the reading's emotional arc is felt.",
+          "ac": ["Loopable stems for calm, mysterious, tense, joyful, romantic and ominous, plus a room-tone bed, to the spec in C1-02"]
+        },
+        {
+          "id": "C2-03", "points": 5, "labels": ["creative", "audio", "sfx"],
+          "summary": "SFX set and reveal stingers",
+          "story": "As a querent, I want every deal, flip and reveal to sound satisfying so that the table feels physical.",
+          "ac": ["Every SFX and stinger listed in C1-02, mixed to a common loudness target"]
+        },
+        {
+          "id": "C2-04", "points": 2, "labels": ["creative", "haptics"],
+          "summary": "Haptic patterns (AHAP)",
+          "story": "As a querent, I want haptics designed with the sound so that reveals feel physical.",
+          "ac": ["AHAP files for each reveal style, the signature cards and the deal/shuffle feel, listed in C1-02"]
+        },
+        {
+          "id": "C2-05", "points": 2, "labels": ["creative", "audio", "voice"],
+          "summary": "Render and review canned lines for all three personas",
+          "story": "As a querent, I want instant, polished greetings and fillers so that I never wait in silence.",
+          "ac": [
+            "All canned lines from E8-06 rendered via the E7-07 script",
+            "Each line reviewed; bad takes re-rendered"
+          ]
+        }
+      ]
+    }
+  ],
+  "asset_list": [
+    "h:A. Tarot deck (painterly, original)",
+    "Card spec: 1440 x 2480 px (tarot ratio about 0.58), illustration separate from the frame, layered source (PSD or Procreate) plus PNG exports. The same art is used for reversed cards (rotated in-app).",
+    "Major Arcana (22): 0 The Fool, I The Magician, II The High Priestess, III The Empress, IV The Emperor, V The Hierophant, VI The Lovers, VII The Chariot, VIII Strength, IX The Hermit, X Wheel of Fortune, XI Justice, XII The Hanged Man, XIII Death, XIV Temperance, XV The Devil, XVI The Tower, XVII The Star, XVIII The Moon, XIX The Sun, XX Judgement, XXI The World",
+    "Wands (14): Ace, Two, Three, Four, Five, Six, Seven, Eight, Nine, Ten, Page, Knight, Queen, King",
+    "Cups (14): Ace, Two, Three, Four, Five, Six, Seven, Eight, Nine, Ten, Page, Knight, Queen, King",
+    "Swords (14): Ace, Two, Three, Four, Five, Six, Seven, Eight, Nine, Ten, Page, Knight, Queen, King",
+    "Pentacles (14): Ace, Two, Three, Four, Five, Six, Seven, Eight, Nine, Ten, Page, Knight, Queen, King",
+    "Card frame template + title cartouche + Roman numerals 0-XXI + 4 suit icons (vector)",
+    "Card backs x2 (primary + alternate for A/B testing)",
+    "Effect masks (alpha) for the 8 signature cards: The Tower (lightning path), Death (veil), The Sun (rays), The Star (stars), The Moon (fog), The Lovers (heart glow), Wheel of Fortune (wheel), The Devil (chains)",
+    "Later (post-POC): Deck B, a second painterly deck for theme A/B tests (another 78 cards + backs)",
+    "h:B. Reader characters (Rive), one each for Elsbeth, Derek and Rebecca",
+    "Character design sheet: front/three-quarter bust to waist, hands visible over the table, color keys, lighting keys for the 6 moods",
+    "Rive file per character implementing the input contract: expression (number), gesture triggers, gaze_x/gaze_y, mouth_open, blink, breath, idle_variant, mood_light",
+    "Elsbeth expressions (8): neutral, delighted, mischievous, surprised, concerned, laughing, knowing_smile, solemn",
+    "Derek expressions (8): neutral, solemn, intrigued, concerned, knowing_smile, stern, warm, contemplative",
+    "Rebecca expressions (8): neutral, smoulder, knowing_smile, intrigued, amused, concerned, delighted, solemn",
+    "Gestures per character (5): wave_hands over the cards, lean_in, trace_card (point or touch a card), close_eyes (commune), react (persona-specific: Elsbeth laugh, Derek slow nod, Rebecca playful shrug)",
+    "Idle set per character: 3 idle variants + 2 persona fidgets (e.g. Elsbeth adjusts her spectacles, Derek turns a ring, Rebecca toys with a necklace)",
+    "Rim light and shadow layers driven by mood_light",
+    "h:C. Parlour theme (one theme for the POC)",
+    "Backdrop painting (portrait, 1290 x 2796 px minimum) split into 3 parallax layers: back wall, shelves and props, curtains and foreground",
+    "Mood tint keys for 6 moods (calm, mysterious, tense, joyful, romantic, ominous) as MeshGradient color sets",
+    "Table: tileable cloth texture (2048 px), table edge, candle light-pool overlays",
+    "Props: 3 candles with animated flames (Rive or sprite sheet), the deck stack, incense burner, small crystal",
+    "Ambient particle sprites: dust motes, smoke wisps, embers",
+    "h:D. Effect textures and sprites",
+    "Smoke puffs (4), sparks and stars (4), rose petals (4), confetti (6, for Elsbeth), fog layer, lightning bolts (3), god-ray texture, veil fabric, crack overlay (Tower), chain overlay (Devil), noise textures for dissolve and burn (2), link thread texture, glow falloff",
+    "Motion studies: 6 reveal styles (standard, dramatic, ominous, radiant, mystic, playful) and 8 signature card moments",
+    "h:E. UI and diegetic interface",
+    "Velvet shuffle cloth, fanned-deck arc, cut marker, breathe/focus candle, parchment question card, choice tokens (3 styles), yes/no tokens",
+    "Spread choice banner, summary card frame (shareable size 1080 x 1920 too), journal background and entry card, follow-up budget indicator",
+    "Onboarding illustrations: 3 meet-the-reader portraits + consent screen art",
+    "Paywall art for 2 layouts, product badges (single, 5-pack, captions-only)",
+    "Icon set: captions, mute or voice, haptics, memory, settings, leave, journal, replay (vector, matched to the painterly style)",
+    "h:F. Brand (working title)",
+    "Wordmark/logo, app icon (default, dark, tinted), splash art, TestFlight screenshot frames",
+    "Licensed fonts: one display face and one body face cleared for app embedding",
+    "h:G. Audio (owned by epic C2)",
+    "Voices: 3 designed voices (Elsbeth, Derek with a deep male voice, Rebecca) with 5 style settings each",
+    "Canned lines: about 30 per persona (openings, fillers, ritual prompts, refusal and error outs, closings)",
+    "Music and ambience: loopable stems for 6 moods + a room-tone bed; 48 kHz WAV masters + AAC exports",
+    "SFX: card deal thwip, card flip, deck shuffle (3), deck cut, card slide, chime, swell, low rumble, thunder, shimmer, pop, heartbeat, chain rattle, wheel ratchet, petal whoosh, veil whoosh, candle gutter, UI taps (3), purchase success",
+    "Reveal stingers: one for each of the 6 reveal styles",
+    "h:H. Haptics (owned by epic C2)",
+    "AHAP files: deal, shuffle texture, flip, each reveal style (6), signature cards (8), purchase success"
+  ]
+}

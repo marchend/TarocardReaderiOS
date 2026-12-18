@@ -103,13 +103,13 @@ Sizes: **S** ≈ < 1 week · **M** ≈ 1–2 weeks · **L** ≈ 3–4 weeks · *
 **Goal:** a correct, data-driven tarot core ([03](03-tarot-domain-and-reading-engine.md)).
 - JSON schemas + loaders for `DeckPack`, `InterpretationPack`, `SpreadDefinition`, `ReadingType`, `SignificanceRules`
 - Author the 78-card RWS deck pack and the `rws.classic` interpretation pack (upright and reversed)
-- Author the `three_card_ppf` reading type + `standard.v1` significance pack
+- Author the three POC reading types (`single_card_clarity`, `three_card_ppf`, `celtic_cross`) + the `standard.v1` significance pack
 - CSPRNG shuffle, cut and fan pick; orientation assignment; seeded mode for tests and evals
 - `RuleValidator` (positions, order, duplicates, clarifiers, phase)
 - Significance engine (tiers + patterns)
 - Reading session state machine with reserve/commit/release hooks
 
-**Done when:** 100% of rules have unit tests. A seeded deck reproduces draws exactly. A Celtic Cross *data-only* prototype loads and validates, proving the schema generalizes.
+**Done when:** 100% of rules have unit tests. A seeded deck reproduces draws exactly. All three reading types load, validate and play.
 
 ### E2 — Brain: Anthropic Client · S
 **Goal:** a robust streaming Messages API client in Swift.
@@ -130,6 +130,8 @@ Sizes: **S** ≈ < 1 week · **M** ≈ 1–2 weeks · **L** ≈ 3–4 weeks · *
 - Flow tool router → Reading Engine → tool results; blocking-tool handling
 - Loop policy: nudges, auto-complete mode, mid-conversation system messages for phase changes
 - Prompt Composer (layers 1–5) + Core Reader Contract v1
+- `select_spread` tool: the reader picks a spread for question readings
+- Reader memory digest in the session brief
 - Session Recorder (JSONL)
 - Debug "text parlour" UI: transcript + cue log + card list
 
@@ -174,6 +176,7 @@ Sizes: **S** ≈ < 1 week · **M** ≈ 1–2 weeks · **L** ≈ 3–4 weeks · *
 - `VoiceClock` from alignment + audio host time
 - AVAudioEngine mixer: voice/music/ambience/SFX buses, ducking, mood stem crossfades
 - Audio session: interruptions, route changes, backgrounding
+- Captions-only mode (voice off) on the `ReadingClock`
 - Build-time script to pre-render canned lines with alignment
 - Provider spike: compare 2 alternatives on latency, expressiveness, timestamps and price
 
@@ -195,7 +198,7 @@ Sizes: **S** ≈ < 1 week · **M** ≈ 1–2 weeks · **L** ≈ 3–4 weeks · *
 - Intake: general vs. question; question composer
 - Diegetic ritual UIs: shuffle (gesture-driven), cut, fan pick, focus/breathe
 - `ask_querent` UI (free text, choices, yes/no)
-- Summary card + journal (list/detail, transcript, replay)
+- Summary card + journal (list/detail, transcript, replay), backed by the reading history database that also feeds reader memory
 - Follow-up flow with remaining-budget display
 - Settings: captions, voice, haptics, delete my data
 
@@ -214,7 +217,7 @@ Sizes: **S** ≈ < 1 week · **M** ≈ 1–2 weeks · **L** ≈ 3–4 weeks · *
 
 ### E11 — Monetization · M
 **Goal:** buy and spend Readings ([08](08-monetization.md)).
-- `StoreGateway` (StoreKit 2) + StoreKit configuration file (single, 5-pack, monthly)
+- `StoreGateway` (StoreKit 2) + StoreKit configuration file (single, 5-pack; the subscription is parked until cost data is in)
 - Append-only credit ledger + iCloud KVS mirror + Keychain checksum
 - Reserve / commit / release integrated with the session state machine
 - Variant-driven paywall (2 layouts), restore purchases, subscription terms
@@ -235,8 +238,8 @@ Sizes: **S** ≈ < 1 week · **M** ≈ 1–2 weeks · **L** ≈ 3–4 weeks · *
 
 ### C1 — Creative Workstream (parallel) · XL
 - Art direction + 1 theme (palette, typography, table, backdrop)
-- 3 reader characters designed + rigged in Rive to the input contract
-- Deck: cleaned public-domain RWS scans + card back + gilded treatment
+- 3 painterly reader characters (Elsbeth, Derek, Rebecca) designed + rigged in Rive to the input contract
+- Deck: an original painterly 78-card deck + card backs (public-domain RWS scans are placeholders until it lands). The full asset list is in [12 — Backlog](12-backlog.md).
 - Effect concept art + motion studies for reveal styles and signature cards
 - Sound: ambience stems per mood, SFX set, reveal stingers, haptic patterns (AHAP)
 - Voice casting/design for 3 personas; canned lines recorded through TTS
@@ -249,10 +252,10 @@ Sizes: **S** ≈ < 1 week · **M** ≈ 1–2 weeks · **L** ≈ 3–4 weeks · *
 |------|-----|
 | P1 Secure key proxy + attestation + server-side credit enforcement | **Required** before any public release ([09](09-security-safety-compliance.md)) |
 | P2 RevenueCat migration + server ledger | Robust entitlements, cross-device balance, paywall experiments |
-| P3 Reading catalog expansion | Celtic Cross, Relationship, Yes/No, Daily Card; reader picks a spread for the question (`select_spread` tool) |
+| P3 Reading catalog expansion | Relationship, Yes/No, Horseshoe, Daily Card |
 | P4 Additional interpretation traditions | Marseille, modern-psychological |
 | P5 Remote pack delivery | New personas, decks and themes without App Review (content only) |
-| P6 Reader memory | Remembers the querent's name, past themes and cards across readings (on-device summary, opt-in) |
+| P6 Reader memory v2 | Cross-device sync of reading history, longer-term themes |
 | P7 Voice input | Speak the question (on-device speech recognition) |
 | P8 Share & growth | Shareable summary cards/video clips of reveals, referral credits |
 | P9 Original deck art + more themes | Brand differentiation, an A/B axis |

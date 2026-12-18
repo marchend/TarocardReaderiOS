@@ -58,22 +58,23 @@ The POC exists to prove three things:
 
 | Area | POC deliverable |
 |------|-----------------|
-| Reading types | **One** fully implemented type: *Three-Card Past / Present / Future*. It is defined as data through the same schema the full product will use. |
+| Reading types | **Three** reading types, all defined as data: *Single Card Clarity*, *Three-Card Past / Present / Future* and *Celtic Cross*. For a question reading, the reader picks the spread that suits the question (`select_spread` tool). |
 | Interpretation | One interpretation pack (Rider-Waite-Smith tradition, upright and reversed meanings for all 78 cards). |
-| Personas | **Three** personas (humorous, serious, sultry) to prove that personas are swappable data. |
-| Stage | Reader avatar with idle loop, about 8 expressions, about 5 gestures and amplitude lip-sync. One themed table. |
+| Personas | **Three** personas: **Elsbeth** (humorous), **Derek** (deep-voiced, serious) and **Rebecca** (sultry). |
+| Reader memory | A local database of past readings. The reader recalls the querent's past cards and themes in new readings. |
+| Stage | Painterly 2D reader avatar with idle loop, about 8 expressions, about 5 gestures and amplitude lip-sync. One themed table. |
 | Cards | Deal, flip and reveal choreography. About 6 reveal styles and about 12 effects. Significance-driven "floor" animations. |
 | Voice | One TTS provider, one voice per persona, synced to effects through timestamps. On-device fallback voice. |
+| Captions-only mode | Voice off, driven by the same timeline. Measured as a possible cheaper tier. |
 | Experiments | Variant manifest, local override menu, remote assignment of variants, analytics events tagged with the variant. |
-| Monetization | StoreKit 2 in sandbox: single reading, pack of 5, monthly subscription. A local credit ledger. |
+| Monetization | StoreKit 2 in sandbox: single reading and pack of 5. A local credit ledger. The subscription is parked until cost-per-reading data is in. |
 | Tooling | A Stage Playground debug screen, a reading record-and-replay feature, and a prompt eval harness. |
 | Distribution | Internal TestFlight only. The Anthropic key is embedded, which is acceptable **only** for the POC (see [09](09-security-safety-compliance.md)). |
 
 ### Out of scope for POC (planned post-POC)
 
-- Additional spreads (Celtic Cross, Relationship, Yes/No, Daily Card) and interpretation schools (Marseille, Thoth-style)
+- Additional spreads (Relationship, Yes/No, Horseshoe) and interpretation schools (Marseille, Thoth-style)
 - A secure key proxy and server-verified entitlements, both required before App Store submission
-- Long-term memory of the user across readings
 - Voice input (speaking the question)
 - Remote asset delivery (downloading new personas or decks without an app update)
 - Sharing, social and referral features

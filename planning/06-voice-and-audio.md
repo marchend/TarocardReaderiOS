@@ -139,7 +139,7 @@ Levers, in order of impact:
 1. **Length budgets per persona.** The pacing guide and `verbosity` dial in the persona layer. The biggest lever.
 2. **Canned and cached lines** for openings, rituals, fillers and closings (≈10–20% of spoken characters).
 3. **Model tier.** Low-latency "flash" style models are usually cheaper per character than the most expressive tier. A/B test whether users notice.
-4. **Captions-first mode** (voice off) as a cheaper tier or a user setting.
+4. **Captions-only mode** (voice off). Built in the POC (decision A8) and measured as a possible cheaper tier.
 5. Production: negotiate volume pricing once real usage is known.
 
 **POC deliverable:** telemetry records characters synthesized, cache hit rate and provider cost per reading next to the LLM token cost.

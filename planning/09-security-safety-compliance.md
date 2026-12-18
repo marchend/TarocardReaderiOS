@@ -42,7 +42,7 @@ A tarot reader talks to people about love, loss, health, money and fear. The **C
 | Death of the user or others | Never predict anyone's death. The Death card is always interpreted as transformation, which is also the traditional reading. |
 | Legal, financial, gambling | No directives ("sell your house", "bet on…"). Reflection only. |
 | Abuse or safety signals in relationships | Don't romanticize. Gently surface support resources. |
-| Apparent minors | Keep content age-appropriate. The sultry persona is not available below the age-rating threshold. |
+| Apparent minors | The app is not aimed at children (decision A7) and ships with an adult age rating. If a user still appears to be a minor, keep content age-appropriate. |
 | Fear-based upsell | **Forbidden.** Never imply bad things will happen if the user doesn't pay or come back. |
 
 Additional measures:
@@ -60,6 +60,7 @@ Additional measures:
 |------|---------|-----|
 | Question text, first name (optional), answers to follow-ups | Anthropic API | To generate the reading |
 | Narration text (may contain the name and details of the question) | TTS provider | To voice the reading |
+| Reader memory digest (past reading titles, cards, themes) | Anthropic API, inside the session brief | So the reader can recall past readings |
 | Usage events tagged with the variant (no question text) | Firebase Analytics | Experiments and product analytics |
 | Purchases | Apple | IAP |
 | Journal, transcripts, ledger | On the device (+ iCloud KVS for the ledger) | User's history |
@@ -70,7 +71,8 @@ Additional measures:
 - **Privacy policy** plus accurate **App Privacy "nutrition labels"** in App Store Connect.
 - **Privacy manifest** (`PrivacyInfo.xcprivacy`) declaring required-reason APIs, and third-party SDKs that ship their own manifests (Firebase).
 - **Data minimization:** the first name is optional. Analytics never receive question text. Transcripts stay on the device.
-- **Delete my data:** wipes the journal, transcripts and the local ledger (with a warning about unused credits).
+- **Reader memory controls:** turn memory off, or clear it, in Settings.
+- **Delete my data:** wipes the journal, transcripts, reader memory and the local ledger (with a warning about unused credits).
 - Review the Anthropic and TTS provider data-retention terms and summarize them in the privacy policy.
 
 ## 5. App Store review risks
@@ -78,7 +80,7 @@ Additional measures:
 | Risk | Mitigation |
 |------|-----------|
 | **Guideline 4.3 (spam / saturated categories).** Apple names fortune-telling as a saturated category and rejects such apps unless they offer a unique, high-quality experience. | This is the strongest argument for the product's core bet: the performed, voiced, animated reader *is* the unique experience. The review build and notes should showcase it (a demo account with credits, a short video). |
-| Age rating | Fill in the age-rating questionnaire honestly. The sultry persona and frank AI conversation may push the rating up. Consider gating personas by rating, or a separate listing. |
+| Age rating | The app is not aimed at children, and Rebecca (sultry) ships in the POC and at launch (decision A7). Fill in the questionnaire honestly and expect an adult rating. Keeping Rebecca's flirtation PG-13 keeps App Review risk down. |
 | Generative-AI content | Content safeguards (above), a report mechanism, entertainment framing |
 | In-App Purchase compliance | See [08](08-monetization.md) |
 | Embedded API keys | Never submitted. The proxy is required first (section 1). |

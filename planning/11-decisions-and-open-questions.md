@@ -1,4 +1,4 @@
-# 11 — Decisions Log & Open Questions
+# 11 — Decisions Log
 
 ## Architecture decisions (ADR-lite)
 
@@ -18,20 +18,20 @@
 | D12 | **StoreKit 2 direct** for the POC, RevenueCat for production | RevenueCat from day one | No external dependency in the POC sandbox. The `StoreGateway` protocol makes the swap cheap. | P2 |
 | D13 | **Unified "Readings" credit currency** | Separate entitlements per product type | One ledger serves single readings, packs and subscriptions. Simple experiments. | — |
 
-## Open questions (need product-owner input)
+## Product-owner decisions (answered 2026-12-18)
 
-| # | Question | Why it matters | Default if undecided |
-|---|----------|----------------|----------------------|
-| Q1 | Working title/brand(s) for the POC? | Brand pack + TestFlight name | A neutral codename brand + 2 in-app brand variants | [A1] working title brand to start
-| Q2 | Art direction: illustrated 2D (painterly, anime, gothic) or stylized 3D? | Drives C1 cost and the avatar tech (D6) | Painterly 2D in Rive | [A2] - painterly 2D
-| Q3 | Which three personas exactly (names, backstories, voices)? | E8 + C1 lead time | Humorous "Auntie" type, serious "Sage", sultry "Madame" | [A3] "Elsbeth" - humorous | "Derek" - deep male, serious " | "Rebecca" - sultry
-| Q4 | Does a reading count as spent if the user quits after the first reveal? | Revenue vs. goodwill | Spent after the first reveal |  [A4] Reading counts after second card reveal
-| Q5 | Subscription allowance (e.g. 30/month) and perks? | Cost exposure | 30 readings/month, plus a premium persona | [A5] I need stats on cost to run a reading, park this decision right now
-| Q6 | Minimum iOS version and oldest supported device? | Animation budget, audience size | iOS 18+, iPhone 12+ | [A6] animations needs to stand out - the app needs to have polish
-| Q7 | Sultry persona: available at launch, or a separate listing/age gate? | Age rating, App Review risk | POC: included. Launch: decide after the age-rating review. | [A7] sultry in POC/launch - app not geared to children
-| Q8 | Captions-only (no voice) as a cheaper tier? | TTS cost lever | Not in the POC. Measure costs first. | [A8] Cheaper, captions only option should be considered
-| Q9 | Does the reader remember past readings in the POC? | Scope | No (post-POC P6) | [A9] Yes, have a local db that tracks readings
-| Q10 | Should the reader be allowed to pick a different spread for a question? | Needs more than one reading type | Post-POC (P3) | [A10 yes]
+| # | Question | Answer | What changed in the plan |
+|---|----------|--------|--------------------------|
+| A1 | Working title / brand for the POC? | Start with a working-title brand | One brand pack. Name variants are tested later (see [07](07-experimentation-and-variants.md)). |
+| A2 | Art direction? | **Painterly 2D** | Rive characters, and a commissioned painterly 78-card deck. Public-domain scans are placeholders only. |
+| A3 | Which three personas? | **Elsbeth** (humorous), **Derek** (deep male voice, serious), **Rebecca** (sultry) | Persona packs, voices, characters and canned lines for all three |
+| A4 | When does a reading count as spent? | **After the second card is revealed** | Credit commit point moved (single-card spread: when the synthesis is delivered). See [08](08-monetization.md). |
+| A5 | Subscription allowance and perks? | **Parked.** Cost-per-reading stats come first. | The subscription is out of the POC store setup. Cost telemetry and the cost report are higher priority. |
+| A6 | Minimum iOS / oldest device? | Animations must stand out; polish matters most | Interpreted as **polish over reach**: iOS 18+, tuned for iPhone 13 and newer, 120 fps on ProMotion. Change this if a wider device range is needed. |
+| A7 | Sultry persona at launch? | **Yes, in the POC and at launch.** The app isn't aimed at children. | Adult age rating. No persona gating. |
+| A8 | Captions-only cheaper tier? | **Should be considered** | Captions-only mode built in the POC. Cost difference measured. A candidate product in [08](08-monetization.md). |
+| A9 | Reader memory in the POC? | **Yes.** A local database tracks readings. | Reading history database + memory digest in the POC (see [04](04-ai-reader-director-protocol.md)). |
+| A10 | Can the reader pick a spread for a question? | **Yes** | Three reading types in the POC (Single Card, Three-Card, Celtic Cross) + the `select_spread` tool |
 
 ## Key risks
 

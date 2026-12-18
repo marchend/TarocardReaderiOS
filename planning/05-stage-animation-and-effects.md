@@ -22,6 +22,7 @@ Card presentation and graphics are a top priority, and the reader is the star. T
 ```
 
 - The reader leans *over* the table. During `<focus/>` the camera pushes into the table and the reader stays partly in frame, looking at the card (`look='card:…'`).
+- Large spreads (the 10-card Celtic Cross) shrink to fit the table. `<focus/>` brings each card up to full size while it is read.
 - Chrome is minimal. During a reading the only controls are captions on/off, mute and leave. Ritual UI (shuffle, cut, fan) and `ask_querent` inputs slide in as diegetic elements (a velvet cloth, a candle-lit card) rather than system sheets.
 
 ## Compositor layers
@@ -140,7 +141,7 @@ About 12 effects, each one a registry entry with **metadata the LLM sees** (name
 
 `glow`, `pulse`, `sparkle_burst`, `smoke_wisps`, `lightning`, `veil_sweep`, `god_rays`, `rose_petals`, `fog`, `screen_shake`, `vignette_pulse`, `candle_flicker`
 
-Persona-signature effects (for example `rose_petals` for the sultry persona, `confetti_pop` for the humorous one) are only registered when that persona is active.
+Persona-signature effects (for example `rose_petals` for Rebecca, `confetti_pop` for Elsbeth) are only registered when that persona is active.
 
 ## The reader avatar
 
@@ -194,7 +195,7 @@ Theme tokens let the same app look completely different per variant:
 
 | Budget | Target |
 |--------|--------|
-| Frame rate during reveals | 60 fps sustained on iPhone 12 and newer, 120 fps on ProMotion where possible |
+| Frame rate during reveals | 120 fps on ProMotion devices, 60 fps minimum on iPhone 13 and newer (polish over reach, decision A6) |
 | Thermal | No thermal throttling across a 10-minute reading on an iPhone 13 |
 | Memory | < 350 MB during a reading |
 | Asset size per persona + theme | < 25 MB (Rive + textures + audio stems) |

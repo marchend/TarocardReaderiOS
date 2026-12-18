@@ -8,10 +8,11 @@ Everything is priced in **Readings**. Each purchase type grants Readings, and st
 |---------|---------------|--------|-------|
 | Single reading | Consumable | 1 Reading | Impulse purchase after the free reading |
 | Pack (5 / 10) | Consumable | 5 / 10 Readings | Per-reading discount |
-| Monthly subscription | Auto-renewable | N Readings per period (e.g. 30) + perks | A fair-use cap, not "unlimited". Every reading has a real LLM + TTS cost. |
+| Monthly subscription | Auto-renewable | N Readings per period + perks | **Parked** until the POC produces cost-per-reading data (decision A5). A fair-use cap, not "unlimited". |
+| Captions-only reading (candidate) | Consumable | 1 captions-only Reading | A cheaper tier without voice (decision A8). Price set once the TTS cost share is known. |
 | Free reading(s) | — | 1 on first install (variant-controlled) | Try before you buy |
 
-Follow-up questions are included per reading (`followUpPolicy.includedFollowUps`). Extra follow-ups or premium reading types (e.g. Celtic Cross = 2 Readings) are post-POC levers.
+Follow-up questions are included per reading (`followUpPolicy.includedFollowUps`). Whether the 10-card Celtic Cross costs more than one Reading is decided once the POC has cost data per spread.
 
 ### Pricing hypotheses (to be validated, not decided)
 
@@ -44,8 +45,8 @@ flowchart LR
 | `grant.subscription_period` | A new subscription period is detected | `originalTransactionId + periodStart` |
 | `grant.free` | First launch (variant) | `install_id` |
 | `reserve` | Reading begins | `session_id` |
-| `commit` | Synthesis delivered (`end_reading`) | `session_id` |
-| `release` | Reading failed before synthesis | `session_id` |
+| `commit` | Second card revealed (single-card spread: synthesis delivered) | `session_id` |
+| `release` | The user quits or the reading fails before the commit point | `session_id` |
 
 A transaction is `finish()`-ed **only after** its grant is written to the ledger. That way an app crash between purchase and grant is recovered by `Transaction.updates` on the next launch.
 
@@ -55,13 +56,12 @@ A transaction is `finish()`-ed **only after** its grant is written to the ledger
 stateDiagram-v2
     [*] --> Available
     Available --> Reserved: reading_started
-    Reserved --> Spent: end_reading delivered
-    Reserved --> Available: failure before synthesis (released)
-    Reserved --> Spent: user quits after first reveal (policy, tunable)
+    Reserved --> Spent: second card revealed
+    Reserved --> Available: quit or failure before the second reveal (released)
     Spent --> [*]
 ```
 
-The "quit after first reveal" policy stops users from fishing for good cards for free. Whether that counts as spent is a product decision, and can be tested.
+**Decision A4:** a reading counts once the second card is revealed. A single-card reading counts when its synthesis is delivered. This stops users fishing for a good first card for free, and stays fair to someone who leaves right away or hits an error.
 
 ## No-backend trade-offs (POC) and the production path
 
@@ -86,4 +86,4 @@ The "quit after first reveal" policy stops users from fishing for good cards for
 
 - **After the free reading's summary card.** This is peak delight, and the most natural moment to sell.
 - **When tapping Begin with no credits.**
-- **An in-persona sales pitch** (post-POC experiment): the reader herself offers a "deeper reading" in character. This is powerful but must stay clearly honest and must never imply bad fortune if the user doesn't buy (see [09](09-security-safety-compliance.md)).
+- **An in-persona sales pitch** (post-POC experiment): the reader offers a "deeper reading" in character. This is powerful but must stay clearly honest and must never imply bad fortune if the user doesn't buy (see [09](09-security-safety-compliance.md)).

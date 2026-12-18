@@ -18,7 +18,7 @@ The LLM acts through **client tools** (Anthropic tool use) of two kinds:
 | Kind | Tools | Who waits for whom |
 |------|-------|--------------------|
 | **Performance** | `perform` | Nobody. The client acknowledges immediately and queues the content on the timeline. The LLM keeps writing while earlier beats play. |
-| **Flow** | `draw_card`, `request_ritual`, `ask_querent`, `end_reading` | Returns data from the client (a card, a gesture result, the user's answer). User-facing tools block until the user acts. |
+| **Flow** | `select_spread`, `draw_card`, `request_ritual`, `ask_querent`, `end_reading` | Returns data from the client (a card, a gesture result, the user's answer). User-facing tools block until the user acts. |
 
 **Everything the querent hears and sees comes through `perform`.** Its `script` argument is narration with inline **Stage Direction Markup** (SDM) tags at the exact points where effects should fire.
 
@@ -61,6 +61,20 @@ Tool schemas are generated from Swift types and kept in a deterministic order, b
         "prompt": { "type": "string", "description": "Short on-screen instruction, in persona voice." }
       },
       "required": ["kind", "prompt"],
+      "additionalProperties": false
+    }
+  },
+  {
+    "name": "select_spread",
+    "description": "Choose the spread for a question reading from the catalog listed in the session brief, once the question is clear. Returns the spread's positions and what each one means.",
+    "strict": true,
+    "input_schema": {
+      "type": "object",
+      "properties": {
+        "reading_type_id": { "type": "string" },
+        "reason": { "type": "string", "description": "One sentence, in persona voice, on why this spread suits the question. Shown on screen." }
+      },
+      "required": ["reading_type_id", "reason"],
       "additionalProperties": false
     }
   },
@@ -202,7 +216,7 @@ flowchart TB
         L1 --> L2 --> L3 --> L4 --> L5
     end
     tools["Tool definitions<br/>(deterministic order)"] --> SYS
-    SYS --> M1["messages[0] user: session brief<br/>(name, intent, question, local time of day)"]
+    SYS --> M1["messages[0] user: session brief<br/>(name, intent, question, local time of day,<br/>spread catalog, memory digest)"]
     M1 --> M2["…assistant tool calls / tool results…"]
     M2 --> M3["role: system messages for state changes<br/>(phase change, follow-up budget, user idle)"]
 ```
@@ -215,19 +229,25 @@ flowchart TB
 
 ```json
 {
-  "id": "madame_vesper",
+  "id": "rebecca",
   "archetype": "sultry",
-  "displayName": "Madame Vesper",
-  "promptLayer": "personas/madame_vesper/persona.md",
+  "displayName": "Rebecca",
+  "promptLayer": "personas/rebecca/persona.md",
   "dials": { "humor": 0.4, "warmth": 0.7, "mystique": 0.9, "flirtation": 0.6, "verbosity": 0.5 },
   "signatureCues": ["<reader gesture='trace_card'/>", "<fx name='rose_petals'/>"],
   "expressionSet": ["neutral", "smoulder", "knowing_smile", "intrigued", "concerned", "delighted", "solemn", "amused"],
   "voice": { "provider": "elevenlabs", "voiceId": "…", "styleMap": { "whisper": { "stability": 0.3 } } },
-  "avatar": "personas/madame_vesper/vesper.riv",
-  "cannedLines": "personas/madame_vesper/canned.json",
+  "avatar": "personas/rebecca/rebecca.riv",
+  "cannedLines": "personas/rebecca/canned.json",
   "contentBoundary": "suggestive-pg13"
 }
 ```
+
+## Reader memory
+
+Past readings live in a local SwiftData database: date, persona, reading type, question, cards and positions, title and key message. At session start, the Prompt Composer builds a short **memory digest** (at most ~600 tokens) from the most recent and most relevant past readings. It goes in the session brief, which is the first user message, never the system prompt, so the cached prefix doesn't change.
+
+This lets the reader say things like "*The Tower again… it visited you in March, didn't it?*". The digest only leaves the device inside that request. The user can turn memory off or delete it in Settings (see [09](09-security-safety-compliance.md)).
 
 ## The conversation loop
 

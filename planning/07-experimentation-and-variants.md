@@ -8,7 +8,7 @@ An **Experience Variant** is a small manifest that *composes packs*. Packs are t
 
 ```mermaid
 flowchart TB
-    EV[Experience Variant<br/>exp_gothic_vesper_v2]
+    EV[Experience Variant<br/>exp_gothic_rebecca_v2]
     EV --> BR[Brand pack<br/>in-app name, logo, splash, tagline]
     EV --> TH[Theme pack<br/>palette, type, table, backdrop, music, FX]
     EV --> DK[Deck pack<br/>card art + back]
@@ -21,12 +21,12 @@ flowchart TB
 
 ```json
 {
-  "id": "exp_gothic_vesper_v2",
+  "id": "exp_gothic_rebecca_v2",
   "schemaVersion": 1,
   "brand": "brand_midnight_parlour",
   "theme": "gothic_velvet",
   "deck": "rws_classic_gilded",
-  "persona": "madame_vesper",
+  "persona": "rebecca",
   "readingCatalog": ["three_card_ppf"],
   "interpretation": "rws.classic",
   "modelConfig": { "model": "claude-opus-5-5", "effort": "low", "maxSpokenWords": 1600 },
