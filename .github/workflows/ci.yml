@@ -1,0 +1,68 @@
+name: CI
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  secret-scan:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: gitleaks/gitleaks-action@v2
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+
+  build-and-test:
+    runs-on: macos-26
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: maxim-lobanov/setup-xcode@v1
+        with:
+          xcode-version: latest-stable
+
+      - name: Install tools
+        run: brew install xcodegen xcbeautify
+
+      - name: Write Secrets.xcconfig from CI secrets
+        env:
+          ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
+          ELEVENLABS_API_KEY: ${{ secrets.ELEVENLABS_API_KEY }}
+        run: |
+          {
+            echo "ANTHROPIC_API_KEY = $ANTHROPIC_API_KEY"
+            echo "ELEVENLABS_API_KEY = $ELEVENLABS_API_KEY"
+          } > Config/Secrets.xcconfig
+
+      - name: Lint
+        run: make lint
+
+      - name: Layering
+        run: make layering
+
+      - name: Build app
+        run: make build
+        env:
+          XCBEAUTIFY_FLAGS: --renderer github-actions
+
+      - name: Test packages
+        run: make test
+        env:
+          XCBEAUTIFY_FLAGS: --renderer github-actions
+
+      - name: Upload test results
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: test-results
+          path: build/results
+          if-no-files-found: ignore

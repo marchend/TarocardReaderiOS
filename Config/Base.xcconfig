@@ -1,0 +1,20 @@
+// Shared build settings for the app target.
+// Secrets and local signing live in the git-ignored Secrets.xcconfig (see Secrets.example.xcconfig).
+
+PRODUCT_NAME = TarotReader
+PRODUCT_BUNDLE_IDENTIFIER = com.marchend.tarotreader
+MARKETING_VERSION = 0.1.0
+CURRENT_PROJECT_VERSION = 1
+
+IPHONEOS_DEPLOYMENT_TARGET = 18.0
+TARGETED_DEVICE_FAMILY = 1
+SWIFT_VERSION = 6.0
+SWIFT_STRICT_CONCURRENCY = complete
+CODE_SIGN_STYLE = Automatic
+
+// Defaults so a build without Secrets.xcconfig still compiles. AppConfig reports empty values as missing.
+ANTHROPIC_API_KEY =
+ELEVENLABS_API_KEY =
+DEVELOPMENT_TEAM =
+
+#include? "Secrets.xcconfig"
