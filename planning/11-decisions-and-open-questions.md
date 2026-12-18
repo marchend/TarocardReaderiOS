@@ -22,16 +22,16 @@
 
 | # | Question | Why it matters | Default if undecided |
 |---|----------|----------------|----------------------|
-| Q1 | Working title/brand(s) for the POC? | Brand pack + TestFlight name | A neutral codename brand + 2 in-app brand variants |
-| Q2 | Art direction: illustrated 2D (painterly, anime, gothic) or stylized 3D? | Drives C1 cost and the avatar tech (D6) | Painterly 2D in Rive |
-| Q3 | Which three personas exactly (names, backstories, voices)? | E8 + C1 lead time | Humorous "Auntie" type, serious "Sage", sultry "Madame" |
-| Q4 | Does a reading count as spent if the user quits after the first reveal? | Revenue vs. goodwill | Spent after the first reveal |
-| Q5 | Subscription allowance (e.g. 30/month) and perks? | Cost exposure | 30 readings/month, plus a premium persona |
-| Q6 | Minimum iOS version and oldest supported device? | Animation budget, audience size | iOS 18+, iPhone 12+ |
-| Q7 | Sultry persona: available at launch, or a separate listing/age gate? | Age rating, App Review risk | POC: included. Launch: decide after the age-rating review. |
-| Q8 | Captions-only (no voice) as a cheaper tier? | TTS cost lever | Not in the POC. Measure costs first. |
-| Q9 | Does the reader remember past readings in the POC? | Scope | No (post-POC P6) |
-| Q10 | Should the reader be allowed to pick a different spread for a question? | Needs more than one reading type | Post-POC (P3) |
+| Q1 | Working title/brand(s) for the POC? | Brand pack + TestFlight name | A neutral codename brand + 2 in-app brand variants | [A1] working title brand to start
+| Q2 | Art direction: illustrated 2D (painterly, anime, gothic) or stylized 3D? | Drives C1 cost and the avatar tech (D6) | Painterly 2D in Rive | [A2] - painterly 2D
+| Q3 | Which three personas exactly (names, backstories, voices)? | E8 + C1 lead time | Humorous "Auntie" type, serious "Sage", sultry "Madame" | [A3] "Elsbeth" - humorous | "Derek" - deep male, serious " | "Rebecca" - sultry
+| Q4 | Does a reading count as spent if the user quits after the first reveal? | Revenue vs. goodwill | Spent after the first reveal |  [A4] Reading counts after second card reveal
+| Q5 | Subscription allowance (e.g. 30/month) and perks? | Cost exposure | 30 readings/month, plus a premium persona | [A5] I need stats on cost to run a reading, park this decision right now
+| Q6 | Minimum iOS version and oldest supported device? | Animation budget, audience size | iOS 18+, iPhone 12+ | [A6] animations needs to stand out - the app needs to have polish
+| Q7 | Sultry persona: available at launch, or a separate listing/age gate? | Age rating, App Review risk | POC: included. Launch: decide after the age-rating review. | [A7] sultry in POC/launch - app not geared to children
+| Q8 | Captions-only (no voice) as a cheaper tier? | TTS cost lever | Not in the POC. Measure costs first. | [A8] Cheaper, captions only option should be considered
+| Q9 | Does the reader remember past readings in the POC? | Scope | No (post-POC P6) | [A9] Yes, have a local db that tracks readings
+| Q10 | Should the reader be allowed to pick a different spread for a question? | Needs more than one reading type | Post-POC (P3) | [A10 yes]
 
 ## Key risks
 
